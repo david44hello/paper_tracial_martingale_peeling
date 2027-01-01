@@ -1,0 +1,1200 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Bilinear Polynomial-Phase Wiener-Wintner and Universal Quantum Return-Times Theorems Hold in Every K-Filtered Finite von Neumann Algebra},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\MM}{\mathcal{M}}
+\newcommand{\NN}{\mathcal{N}}
+\newcommand{\AAcal}{\mathcal{A}}
+\newcommand{\BB}{\mathcal{B}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\TT}{\mathcal{T}}
+\newcommand{\WW}{\mathcal{W}}
+\newcommand{\Un}{\mathrm{U}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\UT}{\mathrm{UT}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\sa}{\mathrm{sa}}
+\newcommand{\unif}{\mathrm{unif}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ot}{\mathbin{\bar{\otimes}}}
+\newcommand{\ba}{\mathbf{a}}
+\newcommand{\be}{\mathbf{e}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\Subsetfin}{\Subset}
+
+\title[Tracial Martingale Peeling and Quantum Return Times]{Bilinear Polynomial-Phase Wiener--Wintner and Universal Quantum Return-Times Theorems Hold in Every K-Filtered Finite von Neumann Algebra}
+\author{Dave Goel}
+\subjclass[2020]{Primary 46L55; Secondary 37A30, 46L53, 37A15}
+\keywords{tracial martingale peeling, noncommutative ergodic theory, finite von Neumann algebras, noncommutative Azuma--Hoeffding inequality, uniform Wiener--Wintner theorem, quantum return times}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25863458}{January 1, 2027, 10:10 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/MQRRQ.TKWSX}{mathpreprints.org/MQRRQ.TKWSX}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We introduce \emph{tracial martingale peeling}, a completely self-contained framework for pointwise (almost uniform and bilaterally almost uniform) multiple ergodic theory, simultaneous all-degree polynomial-phase uniform Wiener--Wintner theorems, and universal return-times theorems in arbitrary finite von Neumann algebras $(\mathcal{M},\tau)$. Every result is proved directly from first principles, without separability, hyperfiniteness, asymptotic abelianness, or standard Borel hypotheses---covering non-asymptotically-abelian factors such as the free group factor $L(\mathbb{F}_\infty)$ with the free Bernoulli shift alongside quantum spin chains $\overline{\bigotimes}_{\mathbb{Z}} M_d(\mathbb{C})$ and fermionic CAR shifts. First, we prove the integer-exponent Araki--Lieb--Thirring inequality and the Golden--Thompson inequality in arbitrary finite von Neumann algebras and deduce a dimension-free tracial noncommutative Azuma--Hoeffding tail inequality $\tau(\mathbf{1}_{(|M_N|>\lambda)}) = \tau(\mathbf{1}_{(|M_N^*|>\lambda)}) \le 2\exp(-\lambda^2/(2\sigma^2))$. Paired with a self-contained weak-$(1,1)$ proof of Yeadon's maximal ergodic inequality and outer-edge operator Cauchy--Schwarz, this establishes simultaneous all-degree polynomial-phase noncommutative uniform Wiener--Wintner convergence relative to the tail subalgebra $\mathcal{T} := \bigcap_{r\in\mathbb{Z}}\alpha^r(\mathcal{M}_0)$ for every $K$-filtered tracial $W^*$-system $(\mathcal{M},\tau,\alpha,\mathcal{M}_0)$ along filtration-separated trajectories (including distinct linear multiples, Beatty sequences, and sublinear concave regular-variation sequences): bilaterally almost uniformly for arbitrary $x_1,x_k\in\mathcal{M}$ with interior factors $x_2,\ldots,x_{k-1}$ in the uniform-tail operator system $\mathcal{A}_{\mathrm{unif}}$ (in particular, all $x_1,x_2\in\mathcal{M}$ in the bilinear case, yielding convergence to $\tau(x_1)\tau(x_2)\mathbf{1}$ on every noncommutative $K$-system), and two-sided almost uniformly when $k=1$ or all $x_j\in\mathcal{A}_{\mathrm{unif}}$.
+
+Second, we establish a noncommutative Bourgain--Furstenberg--Katznelson--Ornstein (BFKO) criterion yielding two-sided almost uniform convergence in every target finite von Neumann algebra $(\mathcal{N},\sigma,\beta)$, and we pair noncommutative self-correlation peeling with its operator- and vector-valued lacunary $L^2$-orthogonality method to obtain a universal quantum-to-quantum and quantum-to-classical return-times theorem: a single universal projection $e\in\mathcal{P}(\mathcal{M})$ with $\tau(\mathbf{1}_{\mathcal{M}}-e)<\varepsilon$ controls every target tracial $W^*$-system $(\mathcal{N},\sigma,\beta)$ (both in $\mathcal{M}\bar{\otimes}\mathcal{N}$ and via target-only projections $q\in\mathcal{P}(\mathcal{N})$ for all unit vectors $\xi\in e L^2(\mathcal{M},\tau)$) as well as every invertible classical probability measure-preserving system with arbitrary Hilbert-space unitary cocycle twists. Third, we extend tracial martingale peeling to commuting $\mathbb{Z}^k$-actions, indicable groups, and non-commuting multiple power averages on the nilpotent groups $\mathrm{UT}_n(\mathbb{Z})$ ($n\ge 2$). Finally, we prove self-contained sharpness counterexamples showing the necessity of projection cutoffs on $\overline{\bigotimes}_{\mathbb{Z}} M_2(\mathbb{C})$, tail conditioning and polynomial-phase noncommutative factor-order sensitivity on irrational quantum tori $L^\infty(\mathbb{T}^2_\theta)$, distinctness of rates on $L(\mathbb{F}_\infty)$, and trajectory growth.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/MQRRQ.TKWSX}{mathpreprints.org/MQRRQ.TKWSX} and \href{https://github.com/david44hello/paper_tracial_martingale_peeling/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2027-01-01, 10:10 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25863458}{doi:10.5281/zenodo.25863458} (latest \href{https://doi.org/10.5281/zenodo.25863457}{25863457}) \textperiodcentered{} \href{https://github.com/david44hello/paper_tracial_martingale_peeling/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_tracial_martingale_peeling/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+Noncommutative ergodic theory extends classical pointwise ergodic theorems from abelian $L^\infty$ spaces to operator algebras equipped with invariant states, replacing almost-everywhere convergence by Lance's almost uniform (a.u.) and bilateral almost uniform (b.a.u.) convergence~\cite{Lance76}. Yeadon~\cite{Yeadon77} established the noncommutative weak-$(1,1)$ maximal ergodic inequality and individual ergodic theorem for semifinite von Neumann algebras, and Junge--Xu~\cite{JungeXu07} developed the noncommutative $L^p$ maximal ergodic theory (later extended to doubling groups by Hong--Liao--Wang~\cite{HLW21}).
+
+While single-term noncommutative ergodic theorems are now well developed, \emph{multiple} (even bilinear) noncommutative ergodic averages
+\[
+ \frac{1}{N}\sum_{n=1}^N \alpha^{c_1 n}(x_1)\,\alpha^{c_2 n}(x_2)\cdots \alpha^{c_k n}(x_k)
+\]
+exhibit fundamentally new operator-algebraic obstructions. Austin--Eisner--Tao~\cite{AET11} showed that even $L^2$-norm convergence of bilinear averages can fail for general finite von Neumann algebra automorphisms, while norm convergence holds under asymptotic abelianness or weak-mixing hypotheses (see also~\cite{Duvenhage09,BeyersDuvenhageStroh10}). Pointwise (a.u.\ or b.a.u.) convergence of noncommutative multiple ergodic averages, noncommutative polynomial-phase uniform Wiener--Wintner theorems (the operator-algebraic analogue of Bourgain's and Host--Kra's uniformity theory~\cite{Bourgain89,HK09}), and universal quantum return-times theorems (analogues of Bourgain's and Bourgain--Furstenberg--Katznelson--Ornstein's return-times theorems~\cite{Bourgain89,BFKO89,Rudolph94}) have remained largely open---especially in \emph{non-asymptotically-abelian} factors such as the free group factor $L(\mathbb{F}_\infty)$ under the free Bernoulli shift, where commutators $[\alpha^n(x),y]$ never vanish.
+
+The purpose of this paper is to establish a unified, completely elementary method---\emph{tracial martingale peeling}---that resolves these questions in arbitrary finite von Neumann algebras $(\MM,\tau)$ with a $K$-filtration (in the sense of Emch~\cite{Emch76} and Narnhofer--Thirring~\cite{NarnhoferThirring90}) relative to the tail subalgebra $\TT:=\bigcap_{r\in\Z}\alpha^r(\MM_0)$. The core probabilistic engine is a \emph{dimension-free tracial noncommutative Azuma--Hoeffding inequality} (compare matrix concentration~\cite{Tropp12}, where an ambient dimension factor $d=\mathrm{Tr}(I_d)$ appears; under a normalized trace $\tau(\1)=1$ in a finite von Neumann algebra, the factor disappears identically), proved completely from scratch via the Hadamard three-lines proof of the integer-exponent Araki--Lieb--Thirring inequality and the Golden--Thompson inequality~\cite{Golden65,Thompson65,Araki90} together with a $2\times 2$ Hermitian dilation. All proofs in Sections~\ref{sec:foundations}--\ref{sec:sharpness} are completely self-contained and developed from first principles.
+
+\subsection{Setup, noncommutative convergence, and \texorpdfstring{$K$}{K}-filtrations}\label{sec:setup}
+
+Throughout, $(\MM,\tau)$ denotes a von Neumann algebra equipped with a faithful normal tracial state $\tau:\MM\to\C$ ($\tau(\1)=1$, $\tau(xy)=\tau(yx)$, and $\tau(x^*x)=0\Rightarrow x=0$). No separability, hyperfiniteness, or asymptotic abelianness assumption is imposed. We denote by $\MM^{\sa}:=\{x\in\MM:x=x^*\}$, $\MM_+:=\{x\in\MM:x\ge 0\}$, and $\PP(\MM):=\{p\in\MM:p=p^*=p^2\}$ the self-adjoint part, positive cone, and projection lattice of $\MM$ (with lattice meet $p\wedge q$ and join $p\vee q$), respectively. For two finite von Neumann algebras $(\MM,\tau)$ and $(\NN,\sigma)$, we write $\MM\ot\NN$ for their von Neumann algebra tensor product (with operator norm $\|\cdot\|_{\MM\ot\NN}$ and product tracial state $\tau\otimes\sigma$), $\|\cdot\|_{\MM}$ and $\|\cdot\|_{\NN}$ when specifying the ambient operator norm, and $\Un(\HH)$ for the unitary group of a complex Hilbert space $\HH$. For $x\in\MM$, we write $|x|:=(x^*x)^{1/2}\in\MM_+$, $\|x\|_\infty$ for the operator norm, $\|x\|_2:=\tau(x^*x)^{1/2}$ for the GNS Hilbert-space norm on $L^2(\MM,\tau):=\overline{\MM\hat{\1}}$ (where $x\mapsto\hat{x}$ is the canonical embedding of $\MM$ into $L^2(\MM,\tau)$ with inner product $\langle\hat{x},\hat{y}\rangle=\tau(y^*x)$, and we also write $\|\xi\|:=\|\xi\|_2$ for vectors $\xi\in L^2(\MM,\tau)$), and $\|x\|_1:=\tau(|x|)$. We represent $\MM$ faithfully on $L^2(\MM,\tau)$ by left multiplication $L_x\hat{y}=\widehat{xy}$. For any self-adjoint $a\in\MM^{\sa}$ and Borel set $B\subseteq\R$, $\1_{(a\in B)}\in\PP(\MM)$ denotes the spectral projection of $a$ associated to $B$. We write $e(\theta):=e^{2\pi i\theta}$ for $\theta\in\R$, and $\Aut(\MM,\tau)$ for the group of $\tau$-preserving $*$-automorphisms of $\MM$.
+
+\begin{definition}[Almost uniform and bilateral almost uniform convergence]\label{def:au-bau}
+Let $(y_N)_{N\ge 1}\subseteq\MM$ and $y\in\MM$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+ \item $(y_N)$ converges \emph{almost uniformly} (\emph{a.u.}) to $y$ if for every $\varepsilon>0$ there exists $e\in\PP(\MM)$ with $\tau(\1-e)<\varepsilon$ such that $\lim_{N\to\infty}\|(y_N-y)e\|_\infty=0$.
+ \item $(y_N)$ converges \emph{two-sided almost uniformly} (\emph{two-sided a.u.}) to $y$ if for every $\varepsilon>0$ there exists $e\in\PP(\MM)$ with $\tau(\1-e)<\varepsilon$ such that $\lim_{N\to\infty}\max\{\|(y_N-y)e\|_\infty,\|e(y_N-y)\|_\infty\}=0$.
+ \item $(y_N)$ converges \emph{bilaterally almost uniformly} (\emph{b.a.u.}) to $y$ if for every $\varepsilon>0$ there exists $e\in\PP(\MM)$ with $\tau(\1-e)<\varepsilon$ such that $\lim_{N\to\infty}\|e(y_N-y)e\|_\infty=0$.
+\end{enumerate}
+Notice that two-sided a.u.\ implies a.u., which implies b.a.u.; when $\MM=L^\infty(X,\BB,\mu)$ is abelian, all three coincide with $\mu$-a.e.\ pointwise convergence by Egorov's theorem.
+\end{definition}
+
+\begin{definition}[$K$-filtrations, tail subalgebra, and uniform-tail operator system]\label{def:k-filtration}
+Let $(\MM,\tau)$ be a finite von Neumann algebra and $\alpha\in\Aut(\MM,\tau)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+ \item A \emph{$K$-filtration} for $(\MM,\tau,\alpha)$ is a unital von Neumann subalgebra $\MM_0\subseteq\MM$ such that, setting $\MM_r:=\alpha^r(\MM_0)$ for $r\in\Z$:
+ \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item $\MM_r\subseteq\MM_{r+1}$ for all $r\in\Z$; and
+  \item $\big(\bigcup_{r\in\Z}\MM_r\big)''=\MM$.
+ \end{enumerate}
+ Its \emph{tail von Neumann subalgebra} is $\TT:=\bigcap_{r\in\Z}\MM_r$. Since $\alpha(\MM_r)=\MM_{r+1}$, we have $\alpha(\TT)=\TT$ automatically. We call such a quadruple $(\MM,\tau,\alpha,\MM_0)$ a \emph{$K$-filtered} (or simply \emph{filtered}) \emph{finite von Neumann algebra}; when $\TT=\C\1$, we call $(\MM,\tau,\alpha,\MM_0)$ a \emph{noncommutative $K$-system}.
+ \item Writing $\E_r:\MM\to\MM_r$ and $\E_{\TT}:\MM\to\TT$ for the unique $\tau$-preserving conditional expectations (constructed in Proposition~\ref{prop:cond-exp}), the \emph{uniform-tail operator system} (or \emph{uniform-tail $*$-subspace}) of the filtration is the norm closure
+ \[
+  \AAcal_{\unif} := \overline{\left\{x\in\bigcup_{L=1}^\infty \MM_L : \lim_{K\to\infty}\big\|\E_{-K}[x]-\E_{\TT}[x]\big\|_\infty = 0\right\}}^{\|\cdot\|_\infty}\subseteq\MM.
+ \]
+ Because each $\E_{-K}$ and $\E_{\TT}$ is linear, $*$-preserving, and contractive in $\|\cdot\|_\infty$, $\AAcal_{\unif}$ is a unital norm-closed $*$-subspace (operator system) of $\MM$ containing $\TT$. In general $\AAcal_{\unif}$ need not be closed under multiplication (even in Bernoulli shifts), and no theorem below uses multiplicative closure; in every canonical model of Proposition~\ref{prop:models}, $\AAcal_{\unif}$ contains the $\sigma$-weakly dense local $C^*$-algebra $\overline{\AAcal_{\mathrm{loc}}}^{\|\cdot\|_\infty}$.
+ \item More generally, if $G$ is a countable discrete group with a surjective homomorphism $\pi:G\to\Z$ and $\alpha:G\to\Aut(\MM,\tau)$ is a trace-preserving action, a \emph{$\pi$-directed $K$-filtration} is a unital von Neumann subalgebra $\MM_0\subseteq\MM$ such that $\alpha_h(\MM_0)=\MM_0$ for all $h\in\ker\pi$, $\alpha_{g_0}(\MM_0)\supseteq\MM_0$ for a lift $g_0\in\pi^{-1}(1)$, and $\big(\bigcup_{r\in\Z}\MM_r\big)''=\MM$ where $\MM_r:=\alpha_{g_0}^r(\MM_0)=\alpha_g(\MM_0)$ for every $g\in\pi^{-1}(r)$. Its tail is $\TT:=\bigcap_{r\in\Z}\MM_r$ (which is $\alpha_g$-invariant for all $g\in G$), and $\AAcal_{\unif}$ is defined by the same formula.
+\end{enumerate}
+\end{definition}
+
+As verified from scratch in Section~\ref{sec:groups}, for any countable discrete group $G$ admitting a surjective homomorphism $\pi:G\to\Z$, every noncommutative tensor Bernoulli shift $\overline{\bigotimes}_{g\in G}(\AAcal_0,\tau_0)$ (such as quantum spin chains $\overline{\bigotimes}_{\Z}M_d(\C)$), every free Bernoulli shift $*_{g\in G}(\AAcal_0,\tau_0)$ (in particular the free group factor $L(\mathbb{F}_\infty)$ with the shift on its free generators), and every fermionic CAR shift over $\ell^2(G)$ is a noncommutative $K$-system ($\TT=\C\1$) whose uniform-tail operator system $\AAcal_{\unif}$ contains the entire local $C^*$-algebra $\overline{\AAcal_{\mathrm{loc}}}^{\|\cdot\|_\infty}$ (and is therefore weak*-dense in $\MM$).
+
+\subsection{Main results}\label{sec:main-results}
+
+Our first theorem is the dimension-free tracial noncommutative Azuma--Hoeffding concentration inequality.
+
+\begin{theorem}[Dimension-free tracial noncommutative Azuma--Hoeffding]\label{thm:nc-azuma}
+Let $(\MM,\tau)$ be a finite von Neumann algebra with a faithful normal tracial state $\tau$, and let $\NN_0\subseteq\NN_1\subseteq\cdots\subseteq\NN_N\subseteq\MM$ be unital von Neumann subalgebras with $\tau$-preserving conditional expectations $\E_j:\MM\to\NN_j$. Suppose $d_1,\ldots,d_N\in\MM$ satisfy $d_j\in\NN_j$, $\E_{j-1}[d_j]=0$, and $\|d_j\|_\infty\le c_j$ ($1\le j\le N$). Put $M_N:=\sum_{j=1}^N d_j$ and $\sigma^2:=\sum_{j=1}^N c_j^2>0$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+ \item If every $d_j\in\MM^{\sa}$, then $\tau\big(\exp(\theta M_N)\big)\le\exp(\theta^2\sigma^2/2)$ for all $\theta\in\R$.
+ \item For arbitrary (not necessarily self-adjoint) $d_1,\ldots,d_N\in\MM$ and every $\lambda>0$,
+ \begin{equation}\label{eq:nc-azuma-tail}
+  \tau\big(\1_{(|M_N|>\lambda)}\big) = \tau\big(\1_{(|M_N^*|>\lambda)}\big) \le 2\exp\!\left(-\frac{\lambda^2}{2\sigma^2}\right).
+ \end{equation}
+ Consequently, the projection $p_\lambda:=\1_{(|M_N|\le\lambda)}\wedge\1_{(|M_N^*|\le\lambda)}\in\PP(\MM)$ satisfies $\tau(\1-p_\lambda)\le 4\exp(-\lambda^2/(2\sigma^2))$ together with $\max\{\|M_N p_\lambda\|_\infty,\|p_\lambda M_N\|_\infty\}\le\lambda$.
+\end{enumerate}
+\end{theorem}
+
+To state our non-algebraic trajectory results cleanly, we isolate the exact slab-multiplicity and separation conditions needed for tracial peeling.
+
+\begin{definition}[Admissible separated trajectories]\label{def:admissible-traj}
+A sequence $a:\N\to\Z$ is \emph{Yeadon-admissible with growth} if:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+ \item $a$ is eventually monotone with $|a(n)|\to\infty$;
+ \item $|a(N)|/\log N\to\infty$ as $N\to\infty$; and
+ \item there exist $C\ge 1$ and $N_0\ge 1$ such that for all $N\ge N_0$,
+ \begin{align*}
+  \max_{r\in\Z}\#\{n\in[1,N]:a(n)=r\} &\le C\frac{N}{|a(N)|+1}, \\
+  \{a(n):N_0\le n\le N\} &\subseteq [-C|a(N)|,\,C|a(N)|].
+ \end{align*}
+\end{enumerate}
+A $k$-tuple $(a_1,\ldots,a_k):\N\to\Z^k$ is \emph{filtration-separated} if each $a_j$ is Yeadon-admissible with growth and there exists a permutation $\sigma\in S_k$ such that
+\[
+ \lim_{n\to\infty}\big(a_{\sigma(j+1)}(n)-a_{\sigma(j)}(n)\big) = +\infty
+ \qquad\text{for all } 1\le j\le k-1.
+\]
+\end{definition}
+
+For instance, every tuple of distinct nonzero linear sequences $a_j(n)=c_j n$ ($c_j\in\Z\setminus\{0\}$ distinct, of arbitrary signs), every tuple of Beatty sequences $a_j(n)=\lfloor\theta_j n+\beta_j\rfloor$ ($\theta_j\in\R\setminus\{0\}$ distinct), and every tuple of sublinear concave regular-variation sequences $a_j(n)=\pm\lfloor c_j n^{\gamma_j}(\log n)^{\beta_j}\rfloor$ ($c_j>0$, $0<\gamma_j<1$, $\beta_j\in\R$) with pairwise diverging differences is filtration-separated (Proposition~\ref{prop:traj-examples}).
+
+\begin{theorem}[Simultaneous all-degree polynomial-phase noncommutative uniform Wiener--Wintner]\label{thm:nc-uww}
+Let $(\MM,\tau,\alpha,\MM_0)$ be a $K$-filtered finite von Neumann algebra with tail subalgebra $\TT=\bigcap_{r\in\Z}\MM_r$, and let $(a_1,\ldots,a_k):\N\to\Z^k$ be filtration-separated. For $x_1,\ldots,x_k\in\MM$, define the tail discrepancy
+\[
+ g_n := \prod_{j=1}^k \alpha^{a_j(n)}(x_j) - \prod_{j=1}^k \alpha^{a_j(n)}(\E_{\TT}[x_j]) \in \MM
+ \qquad(n\ge 1).
+\]
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+ \item \emph{Bilinear case ($k=2$, arbitrary $x_1,x_2\in\MM$):} For all $x_1,x_2\in\MM$ and every $\varepsilon>0$, there exists a single projection $e\in\PP(\MM)$ with $\tau(\1-e)<\varepsilon$ such that simultaneously for every integer $d\ge 0$,
+ \begin{equation}\label{eq:nc-uww-bau}
+  \lim_{N\to\infty}\sup_{\substack{P\in\R[n]\\ \deg P\le d}}
+  \left\|e\left(\frac{1}{N}\sum_{n=1}^N e(P(n))\,g_n\right)e\right\|_\infty = 0.
+ \end{equation}
+ In particular, on every noncommutative $K$-system ($\TT=\C\1$), the bilinear ergodic averages $\frac{1}{N}\sum_{n=1}^N \alpha^{a_1(n)}(x_1)\alpha^{a_2(n)}(x_2)$ converge bilaterally almost uniformly to $\tau(x_1)\tau(x_2)\1$ for all $x_1,x_2\in\MM$.
+ \item \emph{General $k$-linear case ($k\ge 1$):} The conclusion~\eqref{eq:nc-uww-bau} holds for all $k\ge 1$ whenever $x_1,x_k\in\MM$ are arbitrary and $x_2,\ldots,x_{k-1}\in\AAcal_{\unif}$.
+ \item \emph{Two-sided a.u.\ upgrade:} If $k=1$ (for arbitrary $x_1\in\MM$), or if $k\ge 1$ and $x_1,\ldots,x_k\in\AAcal_{\unif}$, then~\eqref{eq:nc-uww-bau} upgrades to simultaneous two-sided almost uniform convergence:
+ \[
+  \lim_{N\to\infty}\sup_{\substack{P\in\R[n]\\ \deg P\le d}}
+  \max\left\{\left\|\left(\frac{1}{N}\sum_{n=1}^N e(P(n))\,g_n\right)e\right\|_\infty,\;
+  \left\|e\left(\frac{1}{N}\sum_{n=1}^N e(P(n))\,g_n\right)\right\|_\infty\right\} = 0
+  \qquad(\forall\,d\ge 0).
+ \]
+\end{enumerate}
+\end{theorem}
+
+Next we establish our noncommutative BFKO orthogonality criterion and universal quantum return-times theorems.
+
+\begin{definition}[Noncommutative BFKO weight class $\WW_0^{\mathrm{nc}}(\Z)$]\label{def:w0-nc}
+For $a\in\ell^\infty(\N)$ and $N\ge 1$, define its \emph{mean self-correlation}
+\[
+ \Gamma_N(a) := \frac{1}{N}\sum_{|r|<N}\left|\frac{1}{N}\sum_{\substack{1\le n\le N\\ 1\le n+r\le N}}\overline{a(n)}\,a(n+r)\right|.
+\]
+Let $\WW_0^{\mathrm{core}}(\Z)$ denote the set of all $a\in\ell^\infty(\N)$ such that for every $\delta>0$, setting $N_m:=\lfloor(1+\delta)^m\rfloor$, one has $\sum_{m=1}^\infty \Gamma_{N_m}(a)<\infty$. Let $\WW_0^{\mathrm{nc}}(\Z)\subseteq\ell^\infty(\N)$ be the Ces\`aro-$L^1$ closure of $\operatorname{span}_{\C}\WW_0^{\mathrm{core}}(\Z)$: $a\in\WW_0^{\mathrm{nc}}(\Z)$ iff for every $\varepsilon>0$ there exist $b\in\operatorname{span}_{\C}\WW_0^{\mathrm{core}}(\Z)$ and $r\in\ell^\infty(\N)$ with $a=b+r$ and $\limsup_{N\to\infty}\frac{1}{N}\sum_{n=1}^N|r(n)|<\varepsilon$.
+\end{definition}
+
+\begin{theorem}[Noncommutative BFKO return-times criterion]\label{thm:nc-bfko}
+Let $a\in\WW_0^{\mathrm{nc}}(\Z)$. Then for every finite von Neumann algebra $(\NN,\sigma)$, every $\beta\in\Aut(\NN,\sigma)$, and every $y\in\NN$, the weighted averages $A_N^{(a)}(y):=\frac{1}{N}\sum_{n=1}^N a(n)\beta^n(y)$ converge \emph{two-sided almost uniformly} to $0$. Moreover, for every $a\in\ell^\infty(\N)$, $y\in\NN$, and $\lambda>0$, there exists $q\in\PP(\NN)$ with $\sigma(\1_{\NN}-q)\le 32\|a\|_\infty\|y\|_1/\lambda$ such that $\sup_{N\ge 1}\|q A_N^{(a)}(y) q\|_\infty\le\lambda$.
+\end{theorem}
+
+\begin{theorem}[Universal quantum-to-quantum and quantum-to-classical return times]\label{thm:quantum-return}
+Let $(\MM,\tau,\alpha,\MM_0)$ be a $K$-filtered finite von Neumann algebra with tail $\TT$, let $c_1,\ldots,c_k\in\Z\setminus\{0\}$ be distinct nonzero integers, and let $x_1,\ldots,x_k\in\MM$ satisfy either $k\in\{1,2\}$ (with arbitrary $x_j\in\MM$) or $k\ge 3$ with $x_1,x_k\in\MM$ and $x_2,\ldots,x_{k-1}\in\AAcal_{\unif}$. Put
+\[
+ g_n := \prod_{j=1}^k \alpha^{c_j n}(x_j) - \prod_{j=1}^k \alpha^{c_j n}(\E_{\TT}[x_j]) \in \MM.
+\]
+Then for every $\varepsilon>0$, there exists a \emph{single universal projection} $e\in\PP(\MM)$ with $\tau(\1_{\MM}-e)<\varepsilon$ (independent of all target systems below) such that:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+ \item \emph{Quantum-to-quantum tensor return times:} For every finite von Neumann algebra $(\NN,\sigma)$, every $\beta\in\Aut(\NN,\sigma)$, every $y\in\NN$, and every $\delta>0$, there exists $E\in\PP(\MM\ot\NN)$ with $E\le e\otimes\1_{\NN}$ and $(\tau\otimes\sigma)\big((e\otimes\1_{\NN})-E\big)<\delta$ such that
+ \[
+  \lim_{N\to\infty}\left\|E\left(\frac{1}{N}\sum_{n=1}^N g_n\otimes\beta^n(y)\right)E\right\|_{\MM\ot\NN} = 0.
+ \]
+ When $k=1$ or $x_1,\ldots,x_k\in\AAcal_{\unif}$, this upgrades to $\lim_{N\to\infty}\left\|\left(\frac{1}{N}\sum_{n=1}^N g_n\otimes\beta^n(y)\right)E\right\|_{\MM\ot\NN}=0$.
+ \item \emph{Vector-state quantum return times with target-only projection:} For every unit vector $\xi\in e L^2(\MM,\tau)$, every $(\NN,\sigma,\beta)$, every $y\in\NN$, and every $\delta>0$, there exists a projection $q\in\PP(\NN)$ (in $\NN$ alone) with $\sigma(\1_{\NN}-q)<\delta$ such that
+ \[
+  \lim_{N\to\infty}\sup_{\substack{\eta\in e L^2(\MM,\tau)\\ \|\eta\|=1}}
+  \left\|\left(\frac{1}{N}\sum_{n=1}^N \langle g_n\xi,\eta\rangle\,\beta^n(y)\right)q\right\|_{\NN} = 0.
+ \]
+ \item \emph{Quantum-to-classical Hilbert-space cocycle return times:} For every unit vector $\xi\in e L^2(\MM,\tau)$, every invertible probability measure-preserving system $(Y,\mathcal{C},\nu,S)$, every complex Hilbert space $\HH$, every strongly measurable unitary cocycle $\gamma:\Z\times Y\to\Un(\HH)$ (meaning $\gamma(m+n,y)=\gamma(m,S^n y)\gamma(n,y)$ for all $m,n\in\Z$ and $y\mapsto\gamma(n,y)^{-1}v$ is strongly measurable for all $v\in\HH$), and every Bochner-integrable $h\in L^1(Y,\mathcal{C},\nu;\HH)$, one has for $\nu$-a.e.\ $y\in Y$:
+ \[
+  \lim_{N\to\infty}\sup_{\substack{\eta\in e L^2(\MM,\tau)\\ \|\eta\|=1}}
+  \left\|\frac{1}{N}\sum_{n=1}^N \langle g_n\xi,\eta\rangle\,\gamma(n,y)^{-1}h(S^n y)\right\|_{\HH} = 0.
+ \]
+\end{enumerate}
+\end{theorem}
+
+Next, we extend tracial martingale peeling to commuting $\Z^k$-actions, indicable groups, and non-abelian nilpotent groups $\UT_n(\Z)$ of arbitrary step.
+
+\begin{theorem}[Commuting $\Z^k$-actions, indicable groups, and nilpotent groups $\UT_n(\Z)$]\label{thm:groups}
+Let $(\MM,\tau)$ be a finite von Neumann algebra.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+ \item \emph{Commuting $\Z^k$-actions:} Let $\alpha_1,\ldots,\alpha_k\in\Aut(\MM,\tau)$ commute, generating the $\Z^k$-action $\alpha_{\mathbf{v}}:=\alpha_1^{v_1}\cdots\alpha_k^{v_k}$ for $\mathbf{v}=(v_1,\ldots,v_k)\in\Z^k$, and suppose $\MM_0\subseteq\MM$ is a $\pi_{\bu}$-directed $K$-filtration for the surjective homomorphism $\pi_{\bu}(\mathbf{v})=\langle\mathbf{v},\bu\rangle:=\sum_{j=1}^k u_j v_j$ ($\bu=(u_1,\ldots,u_k)\in\Z^k$ with distinct nonzero integers $u_1,\ldots,u_k\in\Z\setminus\{0\}$ and $\gcd(u_1,\ldots,u_k)=1$) and tail $\TT=\bigcap_{r\in\Z}\MM_r$. Then the conclusions of Theorems~\ref{thm:nc-uww} and~\ref{thm:quantum-return} hold verbatim for the commuting averages with tail discrepancy $g_n:=\prod_{j=1}^k\alpha_j^n(x_j)-\prod_{j=1}^k\alpha_j^n(\E_{\TT}[x_j])$.
+ \item \emph{Indicable groups:} Let $G$ be any countable discrete group (not required to be amenable) with surjective homomorphism $\pi:G\to\Z$, let $\alpha_1,\ldots,\alpha_k:G\to\Aut(\MM,\tau)$ be commuting actions (writing $\alpha_j^g:=\alpha_j(g)$ for $g\in G$) such that the product $G^k$-action admits a $\pi_{\bu}$-directed $K$-filtration for the surjective homomorphism $\pi_{\bu}(g_1,\ldots,g_k)=\sum_{j=1}^k u_j\pi(g_j)$ with distinct nonzero $u_1,\ldots,u_k\in\Z\setminus\{0\}$, $\gcd(u_1,\ldots,u_k)=1$, and tail $\TT$, and let $(F_N)_{N\ge 1}$ be finite non-empty subsets of $G$ obeying $\sum_{N=1}^\infty |F_N|^{-2}<\infty$ and $\omega_\pi(F_N)\log|F_N|\to 0$, where $\omega_\pi(F):=\max_{r\in\Z}|F\cap\pi^{-1}(r)|/|F|$. Then for all $x_1,\ldots,x_k\in\AAcal_{\unif}$ and every fixed bounded weight $w\in\ell^\infty(G)$,
+ \[
+  \frac{1}{|F_N|}\sum_{g\in F_N} w(g)\left(\prod_{j=1}^k \alpha_j^g(x_j) - \prod_{j=1}^k \alpha_j^g(\E_{\TT}[x_j])\right) \longrightarrow 0
+  \qquad\text{two-sided a.u.}
+ \]
+ \item \emph{Non-commuting multiple power averages on $\UT_n(\Z)$ ($n\ge 2$):} Let $G=\UT_n(\Z)$ be the group of $n\times n$ upper-unitriangular integer matrices with $\pi(A):=A_{1,2}\in\Z$ and standard weighted F\o lner boxes $F_N:=\{I+U\in\UT_n(\Z):|u_{i,j}|\le N^{j-i}\ (1\le i<j\le n)\}$ (where $I$ is the $n\times n$ identity matrix and $U=(u_{i,j})$ is strictly upper-triangular). Let $\alpha:\UT_n(\Z)\to\Aut(\MM,\tau)$ admit a $\pi$-directed $K$-filtration with tail $\TT$. Then for arbitrary distinct nonzero integers $m_1,\ldots,m_k\in\Z\setminus\{0\}$, all $x_1,\ldots,x_k\in\AAcal_{\unif}$, and every $w\in\ell^\infty(\UT_n(\Z))$,
+ \[
+  \frac{1}{|F_N|}\sum_{A\in F_N} w(A)\left(\prod_{j=1}^k \alpha_{A^{m_j}}(x_j) - \prod_{j=1}^k \alpha_{A^{m_j}}(\E_{\TT}[x_j])\right) \longrightarrow 0
+  \qquad\text{two-sided a.u.}
+ \]
+\end{enumerate}
+\end{theorem}
+
+Finally, we establish sharpness of each structural hypothesis.
+
+\begin{theorem}[Sharpness and noncommutative obstructions]\label{thm:sharpness}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+ \item \emph{Failure of operator-norm convergence ($e=\1$):} On the hyperfinite $\mathrm{II}_1$ factor $\mathcal{R}=\overline{\bigotimes}_{n\in\Z}(M_2(\C),\tfrac{1}{2}\mathrm{Tr})$ with the noncommutative Bernoulli shift $\alpha$ (a noncommutative $K$-system), there exists a self-adjoint unitary $x\in\AAcal_{\unif}$ with $\tau(x)=0$ such that for all $N\ge 1$,
+ \[
+  \left\|\frac{1}{N}\sum_{n=1}^N \alpha^n(x)\right\|_\infty = 1
+  \qquad\text{and}\qquad
+  \left\|\frac{1}{N}\sum_{n=1}^N \alpha^n(x)\,\alpha^{2n}(x)\right\|_\infty = 1.
+ \]
+ \item \emph{Necessity of tail conditioning and noncommutative order sensitivity:} For every irrational $\theta\in\R\setminus\Q$, on the irrational quantum torus $L^\infty(\T^2_\theta)$ (generated by unitaries $u,v$ satisfying $uv=e(\theta)vu$ with canonical trace $\tau$, and on its tensor product with any noncommutative $K$-system) with ergodic rotation $\alpha$, the unitaries $u,v$ satisfy $\tau(u)=\tau(v)=0$, yet for all $N\ge 1$ one has $\frac{1}{N}\sum_{n=1}^N\alpha^n(u^2)\alpha^{2n}(u^{-1})=u\ne 0$, $\sup_{P\in\R[n],\,\deg P\le 1}\|\frac{1}{N}\sum_{n=1}^N e(P(n))\alpha^n(u)\|_\infty=1$, and the polynomial-phase bilinear tail limit is genuinely order-sensitive ($\alpha^n(u)\alpha^{2n}(v)\ne \alpha^{2n}(v)\alpha^n(u)$ by the non-trivial phase $e(\theta)$).
+ \item \emph{Necessity of distinct rates:} On the free group factor $L(\mathbb{F}_\infty)$ with the free Bernoulli shift $\alpha$, there exists a unitary $u\in\AAcal_{\unif}$ with $\tau(u)=0$ such that $\frac{1}{N}\sum_{n=1}^N \alpha^n(u)\alpha^n(u^*)=\1\ne 0=\tau(u)\tau(u^*)\1$.
+ \item \emph{Necessity of trajectory growth / multiplicity control:} For $b(n):=\lfloor\log_2 n\rfloor$, on $\mathcal{R}=\overline{\bigotimes}_{\Z}M_2(\C)$ there exists $x\in\AAcal_{\unif}$ with $\tau(x)=0$ such that $\frac{1}{N}\sum_{n=1}^N \alpha^{b(n)}(x)$ fails even $L^2(\mathcal{R},\tau)$-norm convergence.
+\end{enumerate}
+\end{theorem}
+
+
+\subsection{Idea of the proof}\label{sec:idea}
+
+We call the overall mechanism of this paper \emph{tracial martingale peeling}. Its core probabilistic input is a dimension-free concentration bound in arbitrary finite von Neumann algebras $(\MM,\tau)$ (Section~\ref{sec:foundations}): because $\tau(\1)=1$, the ambient dimension factor $d$ of matrix concentration bounds disappears identically. Proving the integer-exponent Araki--Lieb--Thirring inequality via Hadamard's three-lines theorem and passing via the Lie--Trotter product formula to the Golden--Thompson inequality (Proposition~\ref{prop:gt}), we iterate Golden--Thompson along a filtration using the bimodule property of tracial conditional expectations (Proposition~\ref{prop:cond-exp}) and apply a $2\times 2$ Hermitian dilation in $M_2(\MM)$ to obtain the dimension-free tracial noncommutative Azuma--Hoeffding inequality (Theorem~\ref{thm:nc-azuma}).
+
+To treat a filtration-separated multiple average (Section~\ref{sec:uww}), we telescope the tail discrepancy $g_n = \prod_{j=1}^k \alpha^{a_j(n)}(x_j) - \prod_{j=1}^k \alpha^{a_j(n)}(\E_{\TT}[x_j])$ in \emph{descending} order of the trajectory growth permutation $\sigma$, replacing each $x_{\sigma(r)}$ by $\E_{\TT}[x_{\sigma(r)}]$ from highest filtration level down. In each summand $g_n^{(r)}$, every higher-ranked factor (in the growth order $\sigma$) already lies in the invariant tail $\TT \subseteq \MM_s$ for all $s$, while every lower-ranked factor lags strictly behind $a_{\sigma(r)}(n)$. Approximating each factor inside a finite horizon $\MM_{L_m}$ with $\E_{-K_m}[\tilde{z}_{j_*}]=0$ makes the highest-level factor conditional-expectation zero against all lower levels; by the two-sided bimodule property of $\E_{a_{j_*}(n)-K_m}$, the entire noncommutative product $\widetilde{Y}_n^{(m)}$ has vanishing conditional expectation \emph{without ever commuting the factors}. Splitting $a_{j_*}(n)$ into $D = L_m + K_m + 1$ residue classes produces pure noncommutative martingale difference sequences; applying Theorem~\ref{thm:nc-azuma} across a polynomial $\eta$-net of phases $e(P(n))$ and combining the projections via Kaplansky subadditivity (Lemma~\ref{lem:kaplansky}) yields simultaneous all-degree polynomial-phase two-sided a.u.\ convergence for the peeled blocks (Lemma~\ref{lem:peeled-poly}). Interior factors ($2\le j\le k-1$) are controlled in operator norm from $\AAcal_{\unif}$, while the two outer factors $x_1,x_k\in\MM$ need only $L^2(\MM,\tau)$ approximation: bilateral operator Cauchy--Schwarz (Lemma~\ref{lem:op-cs}) reduces each outer error to a positive ergodic average controlled uniformly in $N$ by transferring our self-contained weak-$(1,1)$ proof of Yeadon's maximal inequality (Proposition~\ref{prop:yeadon}) to admissible trajectories (Lemma~\ref{lem:yeadon-traj}), proving Theorem~\ref{thm:nc-uww}.
+
+For universal return times (Section~\ref{sec:return-times}), after reducing negative shifts to positive ones via $C_{N,-s}=C_{N,s}^*$, the shifted self-correlation $\widetilde{Y}_n^*\widetilde{Y}_{n+r}$ ($r\ge L+K+1$) again isolates a single highest-level zero-expectation factor (at $n+r$ if $c_{j_*}>0$ and at $n$ if $c_{j_*}<0$), so the same residue-class Azuma bound drives the mean self-correlation to $0$ at rate $O(N^{-1/4})$ on a single universal projection $p\in\PP(\MM)$ (Proposition~\ref{prop:self-corr}). Pairing this decay with the operator- and vector-valued lacunary $L^2$-orthogonality mechanism underlying our noncommutative BFKO criterion (Theorem~\ref{thm:nc-bfko}) and outer-edge Yeadon bounds produces a single target-independent projection $e\in\PP(\MM)$ controlling every target system $(\NN,\sigma,\beta)$ and every classical cocycle target (Theorem~\ref{thm:quantum-return}). Replacing $a_j(n)$ by a surjective homomorphism $\pi:G\to\Z$ (using $\pi(A^m)=m\pi(A)$ on $\UT_n(\Z)$) extends the same slab-peeling mechanism to commuting $\Z^k$-actions, indicable groups, and $\UT_n(\Z)$ (Section~\ref{sec:groups}), while explicit constructions on $\overline{\bigotimes}_{\Z}M_2(\C)$, irrational quantum tori $L^\infty(\T^2_\theta)$, and $L(\mathbb{F}_\infty)$ establish sharpness (Section~\ref{sec:sharpness}).
+
+\section{Self-Contained Noncommutative Foundations}\label{sec:foundations}
+
+In this section we prove from scratch every operator-algebraic and probabilistic tool used in the paper.
+
+\subsection{Projection subadditivity and tracial conditional expectations}\label{sec:kaplansky-cond}
+
+\begin{lemma}[Kaplansky projection subadditivity]\label{lem:kaplansky}
+Let $(\MM,\tau)$ be a finite von Neumann algebra with faithful normal tracial state $\tau$. For all $p,q\in\PP(\MM)$,
+\[
+ \tau(p\vee q) + \tau(p\wedge q) = \tau(p) + \tau(q),
+\]
+and hence $\tau(p\vee q)\le\tau(p)+\tau(q)$. More generally, for any countable family $(p_n)_{n\ge 1}\subseteq\PP(\MM)$,
+\[
+ \tau\left(\bigvee_{n=1}^\infty p_n\right) \le \sum_{n=1}^\infty \tau(p_n)
+ \qquad\text{and}\qquad
+ \tau\left(\1 - \bigwedge_{n=1}^\infty (\1-p_n)\right) \le \sum_{n=1}^\infty \tau(p_n).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $x:=(\1-p)q\in\MM$, and let $x=v|x|$ be its polar decomposition in $\MM$, where $v\in\MM$ is a partial isometry with initial projection $v^*v=s(|x|)=\1-P_{\ker x}$ and final projection $vv^*=s(|x^*|)=P_{\overline{\operatorname{ran}(x)}}$ (acting on $L^2(\MM,\tau)$). Notice that $\ker x = \ker q \oplus (\operatorname{ran} q\cap\operatorname{ran} p)$, whose orthogonal complement is $\operatorname{ran}(q-(p\wedge q))$; hence $v^*v = q-(p\wedge q)$. Similarly, $\operatorname{ran} x = (\1-p)\operatorname{ran} q$ is orthogonal to $\operatorname{ran} p$ and together with $\operatorname{ran} p$ spans $\operatorname{ran} p + \operatorname{ran} q$, whose closure is $\operatorname{ran}(p\vee q)$; hence $vv^* = (p\vee q)-p$. By traciality,
+\[
+ \tau(p\vee q)-\tau(p) = \tau(vv^*) = \tau(v^*v) = \tau(q)-\tau(p\wedge q),
+\]
+proving the identity. Induction gives $\tau(\bigvee_{n=1}^N p_n)\le\sum_{n=1}^N\tau(p_n)$. Since the increasing net $r_N:=\bigvee_{n=1}^N p_n\uparrow r_\infty:=\bigvee_{n=1}^\infty p_n$ strongly and $\tau$ is normal, $\tau(r_\infty)=\lim_{N\to\infty}\tau(r_N)\le\sum_{n=1}^\infty\tau(p_n)$. The dual identity follows from $\1-\bigwedge_{n\ge 1}(\1-p_n)=\bigvee_{n\ge 1}p_n$.
+\end{proof}
+
+\begin{proposition}[Tracial conditional expectations and $L^2$ martingale convergence]\label{prop:cond-exp}
+Let $(\MM,\tau)$ be a finite von Neumann algebra with faithful normal tracial state $\tau$, and let $\NN\subseteq\MM$ be a unital von Neumann subalgebra.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+ \item There exists a unique linear map $\E_{\NN}:\MM\to\NN$ such that $\tau(\E_{\NN}[x]y)=\tau(xy)$ for all $x\in\MM$ and $y\in\NN$. It satisfies:
+ \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item $\E_{\NN}$ is unital, $*$-preserving, order-preserving ($x\ge 0\Rightarrow \E_{\NN}[x]\ge 0$), and $\|\E_{\NN}[x]\|_\infty\le\|x\|_\infty$ for all $x\in\MM$;
+  \item $\E_{\NN}[axb]=a\,\E_{\NN}[x]\,b$ for all $a,b\in\NN$ and $x\in\MM$;
+  \item $\widehat{\E_{\NN}[x]}=P_{\NN}\hat{x}$ in $L^2(\MM,\tau)$, where $P_{\NN}$ is the orthogonal projection of $L^2(\MM,\tau)$ onto $L^2(\NN,\tau):=\overline{\NN\hat{\1}}$, and hence $\|\E_{\NN}[x]\|_2\le\|x\|_2$;
+  \item if $\alpha\in\Aut(\MM,\tau)$, then $\alpha(\E_{\NN}[x])=\E_{\alpha(\NN)}[\alpha(x)]$; and
+  \item \emph{tower property:} if $\NN_1\subseteq\NN_2\subseteq\MM$ are unital von Neumann subalgebras, then $\E_{\NN_1}\circ\E_{\NN_2}=\E_{\NN_1}$.
+ \end{enumerate}
+ \item If $(\MM_r)_{r\in\Z}$ is a $K$-filtration with tail $\TT=\bigcap_{r\in\Z}\MM_r$, then for every $x\in\MM$,
+ \[
+  \lim_{L\to\infty}\big\|x-\E_L[x]\big\|_2 = 0
+  \qquad\text{and}\qquad
+  \lim_{K\to\infty}\big\|\E_{-K}[x]-\E_{\TT}[x]\big\|_2 = 0.
+ \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Uniqueness follows from faithfulness of $\tau$: if $z_1,z_2\in\NN$ satisfy $\tau((z_1-z_2)y)=0$ for all $y\in\NN$, setting $y=(z_1-z_2)^*$ gives $\|z_1-z_2\|_2=0$, so $z_1=z_2$.
+
+For existence, fix $x\in\MM$ and define the bounded sesquilinear form $B_x(\hat{y},\hat{w}):=\tau(w^*xy)$ on the dense subspace $\NN\hat{\1}\subseteq L^2(\NN,\tau)$. Since $|\tau(w^*xy)|=|\langle L_x\hat{y},\hat{w}\rangle|\le\|x\|_\infty\|\hat{y}\|_2\|\hat{w}\|_2$, the Riesz representation theorem yields a unique bounded operator $T_x\in\BB(L^2(\NN,\tau))$ with $\|T_x\|\le\|x\|_\infty$ such that $\langle T_x\hat{y},\hat{w}\rangle=\tau(w^*xy)$ for all $y,w\in\NN$. Clearly $x\mapsto T_x$ is linear, $T_{x^*}=T_x^*$, $T_{\1}=I$, and $x\ge 0\Rightarrow B_x(\hat{y},\hat{y})=\|x^{1/2}\hat{y}\|_2^2\ge 0\Rightarrow T_x\ge 0$.
+
+We show $T_x\in\NN$ (identified with its faithful left-multiplication representation on $L^2(\NN,\tau)$). By von Neumann's bicommutant theorem, it suffices to show $T_x S=S T_x$ for every $S\in\NN'\subseteq\BB(L^2(\NN,\tau))$. Set $\eta:=S\hat{\1}\in L^2(\NN,\tau)$, and choose $(b_k)_{k\ge 1}\subseteq\NN$ with $\hat{b}_k\to\eta$ in $L^2(\NN,\tau)$. For every $a\in\NN$, since $S$ commutes with $L_a$, we have $S\hat{a}=SL_a\hat{\1}=L_a\eta=\lim_{k\to\infty}\widehat{ab_k}$ in $L^2(\NN,\tau)$ because $\|a(b_k-b_m)\|_2\le\|a\|_\infty\|b_k-b_m\|_2$. Likewise, for every $c\in\NN$, we have for all $d\in\NN$ that
+\[
+ \langle S^*\hat{c},\hat{d}\rangle = \langle\hat{c},L_d\eta\rangle = \langle\widehat{d^*c},\eta\rangle
+ = \lim_{k\to\infty}\tau(b_k^* d^* c) = \lim_{k\to\infty}\tau(d^* c b_k^*) = \lim_{k\to\infty}\langle\widehat{cb_k^*},\hat{d}\rangle,
+\]
+and since $\|c(b_k^*-b_m^*)\|_2=\|(b_k-b_m)c^*\|_2\le\|c\|_\infty\|b_k-b_m\|_2$, we obtain $\widehat{cb_k^*}\to S^*\hat{c}$ in $L^2(\NN,\tau)$. Therefore, for all $a,c\in\NN$,
+\begin{align*}
+ \langle T_x S\hat{a},\hat{c}\rangle
+ &= \lim_{k\to\infty}\langle T_x\widehat{ab_k},\hat{c}\rangle
+ = \lim_{k\to\infty}\tau(c^* x a b_k)
+ = \lim_{k\to\infty}\tau((cb_k^*)^* x a) \\
+ &= \lim_{k\to\infty}\langle T_x\hat{a},\widehat{cb_k^*}\rangle
+ = \langle T_x\hat{a},S^*\hat{c}\rangle = \langle S T_x\hat{a},\hat{c}\rangle.
+\end{align*}
+Hence $T_x\in\NN''=\NN$. Setting $\E_{\NN}[x]:=T_x$ gives $\|\E_{\NN}[x]\|_\infty=\|T_x\|\le\|x\|_\infty$ (since the left representation of $\NN$ on $L^2(\NN,\tau)$ is isometric). For $w=\1$, $\tau(\E_{\NN}[x]y)=\langle L_{\E_{\NN}[x]}\hat{y},\hat{\1}\rangle=\langle T_x\hat{y},\hat{\1}\rangle=\tau(xy)$. For $a,b\in\NN$,
+\[
+ \langle T_{axb}\hat{y},\hat{w}\rangle = \tau(w^*axby) = \tau((a^*w)^*x(by)) = \langle T_x\widehat{by},\widehat{a^*w}\rangle = \langle a T_x b\hat{y},\hat{w}\rangle,
+\]
+yielding (ii). Property (iii) follows from $\langle\widehat{\E_{\NN}[x]},\hat{w}\rangle=\tau(w^*\E_{\NN}[x])=\tau(w^*x)=\langle\hat{x},\hat{w}\rangle$ for all $w\in\NN$, (iv) follows by uniqueness from $\tau$-invariance of $\alpha$, and (v) follows from $\tau(\E_{\NN_1}[\E_{\NN_2}[x]]y)=\tau(\E_{\NN_2}[x]y)=\tau(xy)$ for all $y\in\NN_1\subseteq\NN_2$.
+
+(b) Let $\AAcal_0:=\bigcup_{L\ge 1}\MM_L$, a unital $*$-subalgebra of $\MM$ with $\AAcal_0''=\MM$. By von Neumann's bicommutant theorem, $\AAcal_0$ is strong-operator dense in $\MM$, so $\AAcal_0\hat{\1}=\bigcup_{L\ge 1}\MM_L\hat{\1}$ is norm-dense in $L^2(\MM,\tau)$. Since $P_{\MM_L}$ increases monotonically with $L$, $P_{\MM_L}\to I$ strongly on $L^2(\MM,\tau)$, whence $\|x-\E_L[x]\|_2=\|\hat{x}-P_{\MM_L}\hat{x}\|_2\to 0$.
+
+For the backward limit, $(P_{\MM_{-K}})_{K\ge 1}$ is a decreasing sequence of orthogonal projections on $L^2(\MM,\tau)$, so it converges strongly to the orthogonal projection $P_\infty$ onto $\HH_\infty:=\bigcap_{K\ge 1}L^2(\MM_{-K},\tau)$. Clearly $L^2(\TT,\tau)\subseteq\HH_\infty$. Conversely, let $\xi\in\HH_\infty$ and $\varepsilon>0$, and pick $x\in\MM$ with $\|\hat{x}-\xi\|_2<\varepsilon$. Set $y_K:=\E_{-K}[x]\in\MM_{-K}$. Then $\|y_K\|_\infty\le\|x\|_\infty$ and $\|\hat{y}_K-\xi\|_2=\|P_{\MM_{-K}}(\hat{x}-\xi)\|_2<\varepsilon$ for all $K\ge 1$. By Banach--Alaoglu, $(y_K)$ has a $\sigma$-weak cluster point $y\in\MM$ with $\|y\|_\infty\le\|x\|_\infty$. Because each $\MM_{-K}$ is $\sigma$-weakly closed and decreasing, $y\in\bigcap_{K\ge 1}\MM_{-K}=\TT$. Moreover, for every $z\in\MM$, $|\langle\hat{y}-\xi,\hat{z}\rangle|=|\tau(z^*y)-\langle\xi,\hat{z}\rangle|$ is a limit point of $|\tau(z^*y_K)-\langle\xi,\hat{z}\rangle|=|\langle\hat{y}_K-\xi,\hat{z}\rangle|\le\varepsilon\|\hat{z}\|_2$; taking the supremum over $\|\hat{z}\|_2\le 1$ gives $\|\hat{y}-\xi\|_2\le\varepsilon$. Since $\varepsilon>0$ is arbitrary and $L^2(\TT,\tau)$ is closed, $\xi\in L^2(\TT,\tau)$. Thus $P_\infty=P_{\TT}$ and $\|\E_{-K}[x]-\E_{\TT}[x]\|_2=\|P_{\MM_{-K}}\hat{x}-P_{\TT}\hat{x}\|_2\to 0$.
+\end{proof}
+
+\subsection{Araki--Lieb--Thirring, Golden--Thompson, and Tracial Azuma--Hoeffding}\label{sec:gt-azuma}
+
+\begin{proposition}[Araki--Lieb--Thirring and Golden--Thompson in finite von Neumann algebras]\label{prop:gt}
+Let $(\MM,\tau)$ be a finite von Neumann algebra with faithful normal tracial state $\tau$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+ \item For all positive invertible operators $P,Q\in\MM_+$ and every integer $m\ge 1$,
+ \begin{equation}\label{eq:alt}
+  \tau\big((P^{1/2}QP^{1/2})^m\big) \le \tau(P^m Q^m).
+ \end{equation}
+ \item For all $A,B\in\MM^{\sa}$,
+ \begin{equation}\label{eq:gt}
+  \tau\big(\exp(A+B)\big) \le \tau\big(\exp(A)\exp(B)\big).
+ \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Fix $P,Q\in\MM_+$ invertible and an integer $m\ge 1$. For $m=1$, $\tau(P^{1/2}QP^{1/2})=\tau(PQ)$ by traciality. Assume $m\ge 2$, and set $p':=\frac{2m}{2m-1}\in(1,2)$. Let $X:=P^{1/2}Q^{1/2}\in\MM$ with polar decomposition $X=U|X|$ in $\MM$, where $|X|=(Q^{1/2}PQ^{1/2})^{1/2}$ is positive invertible (hence $U\in\MM$ is unitary). Define $V:=|X|^{2m-1}U^*\in\MM$; its polar decomposition is $V=W|V|$ with $W=U^*$ unitary and $|V|=U|X|^{2m-1}U^*>0$ invertible, so
+\begin{equation}\label{eq:alt-v-norm}
+ \tau\big(|V|^{p'}\big) = \tau\big(U|X|^{2m}U^*\big) = \tau(|X|^{2m}) = \tau\big((Q^{1/2}PQ^{1/2})^m\big) = \tau\big((P^{1/2}QP^{1/2})^m\big),
+\end{equation}
+using $(Q^{1/2}PQ^{1/2})^m = Q^{1/2}P^{1/2}(P^{1/2}QP^{1/2})^{m-1}P^{1/2}Q^{1/2}$ and traciality, and likewise
+\begin{equation}\label{eq:alt-v-pair}
+ \tau(VX) = \tau\big(|X|^{2m-1}U^* U|X|\big) = \tau(|X|^{2m}) = \tau\big((P^{1/2}QP^{1/2})^m\big).
+\end{equation}
+Because $|V|,P,Q$ are bounded positive invertible operators in $\MM$, their logarithms $\log|V|$, $\log P$, and $\log Q$ lie in $\MM^{\sa}$, so the $\MM$-valued maps
+\[
+ z\mapsto |V|^{p'(1-z/2)}=\exp\!\big(p'(1-z/2)\log|V|\big),
+ \qquad z\mapsto P^{mz/2},
+ \qquad z\mapsto Q^{mz/2}
+\]
+are norm-entire and norm-bounded on the closed strip $S:=\{z\in\C:0\le\operatorname{Re}z\le 1\}$. Consequently,
+\[
+ g(z) := \tau\Big(W\,|V|^{p'(1-z/2)}\,P^{mz/2}\,Q^{mz/2}\Big)
+\]
+is holomorphic on the interior of $S$ and continuous and bounded on $S$.
+
+On the left boundary $z=iy$ ($y\in\R$), the operators $|V|^{-ip'y/2}$, $P^{imy/2}$, $Q^{imy/2}$, and $W$ are unitary, so by Cauchy--Schwarz in $L^2(\MM,\tau)$,
+\begin{align*}
+ |g(iy)|
+ &= \left|\tau\Big(\big(|V|^{p'/2}\big)\big(|V|^{p'/2-ip'y/2}P^{imy/2}Q^{imy/2}W\big)\Big)\right| \\
+ &\le \big\||V|^{p'/2}\big\|_2 \cdot \big\||V|^{p'/2}\big\|_2
+ = \tau(|V|^{p'}).
+\end{align*}
+On the right boundary $z=1+iy$ ($y\in\R$), writing $A_y:=W|V|^{p'/2-ip'y/2}$ and $B_y:=P^{m/2+imy/2}Q^{m/2+imy/2}$, Cauchy--Schwarz gives $|g(1+iy)|=|\tau(A_y B_y)|\le\|A_y^*\|_2\|B_y\|_2$. Here $\|A_y^*\|_2^2=\tau(A_y A_y^*)=\tau(|V|^{p'})$, while
+\begin{align*}
+ \|B_y\|_2^2 &= \tau\big(Q^{m/2-imy/2}P^{m/2-imy/2}P^{m/2+imy/2}Q^{m/2+imy/2}\big) \\
+ &= \tau\big(Q^{m/2-imy/2}P^m Q^{m/2+imy/2}\big) = \tau(P^m Q^m),
+\end{align*}
+using traciality to cancel $Q^{\pm imy/2}$. Thus $|g(1+iy)|\le \tau(|V|^{p'})^{1/2}\tau(P^m Q^m)^{1/2}$.
+
+By the classical Hadamard three-lines theorem evaluated at $z=1/m\in(0,1)$, noting $p'(1-\frac{1}{2m})=\frac{2m}{2m-1}\cdot\frac{2m-1}{2m}=1$, we obtain
+\begin{align*}
+ |g(1/m)| = |\tau(W|V|P^{1/2}Q^{1/2})| = |\tau(VX)|
+ &\le \big(\tau(|V|^{p'})\big)^{1-\frac{1}{m}} \big(\tau(|V|^{p'})^{1/2}\tau(P^m Q^m)^{1/2}\big)^{\frac{1}{m}} \\
+ &= \tau(|V|^{p'})^{1-\frac{1}{2m}}\,\tau(P^m Q^m)^{\frac{1}{2m}}.
+\end{align*}
+Substituting~\eqref{eq:alt-v-norm}--\eqref{eq:alt-v-pair} and setting $I:=\tau((P^{1/2}QP^{1/2})^m)>0$ yields $I\le I^{1-\frac{1}{2m}}\tau(P^m Q^m)^{\frac{1}{2m}}$; dividing by $I^{1-\frac{1}{2m}}$ and raising to the $2m$-th power proves~\eqref{eq:alt}.
+
+(b) Fix $A,B\in\MM^{\sa}$ and put $M:=\|A\|_\infty+\|B\|_\infty$. For any integer $m\ge 1$, set
+\[
+ X_m := \exp\!\left(\frac{A}{2m}\right)\exp\!\left(\frac{B}{m}\right)\exp\!\left(\frac{A}{2m}\right),
+ \qquad
+ Y_m := \exp\!\left(\frac{A+B}{m}\right).
+\]
+By power-series expansion of $\exp$, $\|X_m\|_\infty\le e^{M/m}$, $\|Y_m\|_\infty\le e^{M/m}$, and
+\[
+ X_m - Y_m = \left(\1+\frac{A+B}{m}+O\!\left(\frac{M^2 e^M}{m^2}\right)\right) - \left(\1+\frac{A+B}{m}+O\!\left(\frac{M^2 e^M}{m^2}\right)\right),
+\]
+so $\|X_m-Y_m\|_\infty\le C_M/m^2$ for a constant $C_M$ depending only on $M$. By telescoping,
+\begin{align*}
+ \big\|X_m^m - \exp(A+B)\big\|_\infty &= \|X_m^m - Y_m^m\|_\infty
+ = \left\|\sum_{j=0}^{m-1} X_m^j (X_m-Y_m) Y_m^{m-1-j}\right\|_\infty \\
+ &\le m\cdot e^{(m-1)M/m}\cdot\frac{C_M}{m^2} \le \frac{C_M e^M}{m} \xrightarrow[m\to\infty]{} 0.
+\end{align*}
+Applying part (a) to $P=\exp(A/m)$ and $Q=\exp(B/m)$ gives $\tau(X_m^m)\le \tau(\exp(A)\exp(B))$ for every $m\ge 1$. Letting $m\to\infty$ yields~\eqref{eq:gt}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nc-azuma}]
+(a) Assume $d_j\in\MM^{\sa}$ for all $1\le j\le N$, and fix $\theta\in\R$. We prove by induction on $n\in\{0,1,\ldots,N\}$ that $\tau(\exp(\theta M_n))\le\exp\big(\frac{\theta^2}{2}\sum_{j=1}^n c_j^2\big)$ (with $M_0:=0$). The case $n=0$ is $\tau(\1)=1$. For the step $n-1\to n$, put $A:=\theta M_{n-1}\in\NN_{n-1}^{\sa}$ and $X:=\theta d_n\in\NN_n^{\sa}$, so $\|X\|_\infty\le t_n:=|\theta|c_n$ and $\E_{n-1}[X]=0$. By Proposition~\ref{prop:gt}(b) and the $\NN_{n-1}$-bimodule property of $\E_{n-1}$ (Proposition~\ref{prop:cond-exp}(a)),
+\begin{align*}
+ \tau\big(\exp(A+X)\big) &\le \tau\big(\exp(A)\exp(X)\big)
+ = \tau\big(\exp(A)\,\E_{n-1}[\exp(X)]\big) \\
+ &= \tau\big(\exp(A/2)\,\E_{n-1}[\exp(X)]\,\exp(A/2)\big).
+\end{align*}
+By convexity of $s\mapsto e^s$ on $[-t_n,t_n]$, every $s\in[-t_n,t_n]$ obeys
+\[
+ e^s \le \frac{t_n+s}{2t_n}e^{t_n} + \frac{t_n-s}{2t_n}e^{-t_n} = \cosh(t_n) + \frac{\sinh(t_n)}{t_n}\,s
+\]
+(interpreted as $1$ when $t_n=0$). Because $-t_n\1\le X\le t_n\1$, continuous functional calculus yields the operator inequality $\exp(X)\le\cosh(t_n)\1+\frac{\sinh(t_n)}{t_n}X$ in $\MM$. Applying the positive linear map $\E_{n-1}$ and using $\E_{n-1}[X]=0$ gives
+\[
+ \E_{n-1}[\exp(X)] \le \cosh(t_n)\1 \le e^{t_n^2/2}\1,
+\]
+where $\cosh(t)=\sum_{k=0}^\infty \frac{t^{2k}}{(2k)!}\le\sum_{k=0}^\infty \frac{t^{2k}}{2^k k!}=e^{t^2/2}$. Conjugating by $\exp(A/2)$ and taking $\tau$ yields
+\[
+ \tau\big(\exp(\theta M_n)\big) \le e^{\theta^2 c_n^2/2}\tau\big(\exp(\theta M_{n-1})\big),
+\]
+completing the induction.
+
+(b) For arbitrary (non-self-adjoint) $d_1,\ldots,d_N\in\MM$, form the $2\times 2$ matrix von Neumann algebra $\widetilde{\MM}:=M_2(\MM)$ equipped with the faithful normal tracial state $\tilde{\tau}\begin{pmatrix}a & b\\ c & d\end{pmatrix}:=\frac{1}{2}(\tau(a)+\tau(d))$ and the increasing subalgebras $\widetilde{\NN}_j:=M_2(\NN_j)$ with conditional expectations $\widetilde{\E}_j:=\id_{M_2}\otimes\E_j$. Define the self-adjoint Hermitian dilations
+\[
+ \tilde{d}_j := \begin{pmatrix}0 & d_j\\ d_j^* & 0\end{pmatrix} \in \widetilde{\NN}_j^{\sa}
+ \qquad(1\le j\le N).
+\]
+Then $\widetilde{\E}_{j-1}[\tilde{d}_j]=0$ and $\|\tilde{d}_j\|_\infty=\|d_j\|_\infty\le c_j$. Set $\widetilde{M}_N:=\sum_{j=1}^N\tilde{d}_j=\begin{pmatrix}0 & M_N\\ M_N^* & 0\end{pmatrix}\in\widetilde{\MM}^{\sa}$. For any $\lambda>0$ and $\theta>0$, spectral calculus gives $\1_{(\widetilde{M}_N>\lambda)}\le e^{-\theta\lambda}\exp(\theta\widetilde{M}_N)$ and $\1_{(-\widetilde{M}_N>\lambda)}\le e^{-\theta\lambda}\exp(-\theta\widetilde{M}_N)$, so part (a) applied to $\pm\widetilde{M}_N$ at $\theta=\lambda/\sigma^2$ yields
+\[
+ \tilde{\tau}\big(\1_{(|\widetilde{M}_N|>\lambda)}\big)
+ = \tilde{\tau}\big(\1_{(\widetilde{M}_N>\lambda)}\big)+\tilde{\tau}\big(\1_{(-\widetilde{M}_N>\lambda)}\big)
+ \le 2\exp\!\left(-\frac{\lambda^2}{2\sigma^2}\right).
+\]
+On the other hand, $|\widetilde{M}_N|^2=\widetilde{M}_N^2=\begin{pmatrix}|M_N^*|^2 & 0\\ 0 & |M_N|^2\end{pmatrix}$, so $\1_{(|\widetilde{M}_N|>\lambda)}=\begin{pmatrix}\1_{(|M_N^*|>\lambda)} & 0\\ 0 & \1_{(|M_N|>\lambda)}\end{pmatrix}$ and hence
+\[
+ \tilde{\tau}\big(\1_{(|\widetilde{M}_N|>\lambda)}\big) = \frac{1}{2}\tau\big(\1_{(|M_N^*|>\lambda)}\big) + \frac{1}{2}\tau\big(\1_{(|M_N|>\lambda)}\big).
+\]
+Finally, let $M_N=U|M_N|$ be the polar decomposition in $\MM$. Then $|M_N^*|^2=M_N M_N^*=U|M_N|^2 U^*$, and since $U^*U=s(|M_N|)$, spectral calculus gives $\1_{(|M_N^*|>\lambda)}=U\1_{(|M_N|>\lambda)}U^*$ for all $\lambda>0$. By traciality, $\tau(\1_{(|M_N^*|>\lambda)})=\tau(U^*U\1_{(|M_N|>\lambda)})=\tau(\1_{(|M_N|>\lambda)})$, establishing~\eqref{eq:nc-azuma-tail}. Setting $p_\lambda:=\1_{(|M_N|\le\lambda)}\wedge\1_{(|M_N^*|\le\lambda)}$, Lemma~\ref{lem:kaplansky} gives $\tau(\1-p_\lambda)\le\tau(\1_{(|M_N|>\lambda)})+\tau(\1_{(|M_N^*|>\lambda)})\le 4\exp(-\lambda^2/(2\sigma^2))$, while $\|M_N p_\lambda\|_\infty^2=\|p_\lambda|M_N|^2 p_\lambda\|_\infty\le\lambda^2$ and $\|p_\lambda M_N\|_\infty^2=\|p_\lambda|M_N^*|^2 p_\lambda\|_\infty\le\lambda^2$.
+\end{proof}
+
+\subsection{Yeadon's weak-\texorpdfstring{$(1,1)$}{(1,1)} maximal ergodic inequality and operator Cauchy--Schwarz}\label{sec:yeadon}
+
+\begin{proposition}[Self-contained Yeadon weak-$(1,1)$ maximal ergodic inequality]\label{prop:yeadon}
+Let $(\MM,\tau)$ be a finite von Neumann algebra with faithful normal tracial state $\tau$, and let $\alpha\in\Aut(\MM,\tau)$. Write $A_N^{(\alpha)}(x):=\frac{1}{N}\sum_{n=0}^{N-1}\alpha^n(x)$ for $N\ge 1$. For every $x\in\MM_+$ and every $\lambda>0$, there exists $e\in\PP(\MM)$ such that
+\[
+ \tau(\1-e) \le \frac{4\tau(x)}{\lambda}
+ \qquad\text{and}\qquad
+ e\,A_N^{(\alpha)}(x)\,e \le \lambda e \quad\text{for all } N\ge 1.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $x\in\MM_+$ and $\mu:=\lambda/2>0$. Set $S_n:=\sum_{j=0}^{n-1}\alpha^j(x-\mu\1)$ for $n\ge 1$. For each integer $K\ge 1$, define
+\[
+ \mathcal{S}_K := \left\{(c_1,\ldots,c_K)\in\MM_+^K : \sum_{n=1}^K c_n \le \1\right\}.
+\]
+Since the positive unit ball $\{c\in\MM:0\le c\le\1\}$ is $\sigma$-weakly compact by Banach--Alaoglu and the constraint $\sum_{n=1}^K c_n\le\1$ is $\sigma$-weakly closed, $\mathcal{S}_K$ is non-empty and $\sigma$-weakly compact in $\MM^K$. Because $\tau$ is normal, the linear functional $\Phi_K(c_1,\ldots,c_K):=\sum_{n=1}^K\tau(c_n S_n)$ is $\sigma$-weakly continuous on $\mathcal{S}_K$, so it attains its maximum at some $(c_1^*,\ldots,c_K^*)\in\mathcal{S}_K$. Set $z_K:=\1-\sum_{n=1}^K c_n^*\in\MM$, so $0\le z_K\le\1$.
+
+First, for any $1\le m\le K$ and any $h\in\MM_+$ with $h\le z_K$, replacing $c_m^*$ by $c_m^*+h$ keeps the tuple inside $\mathcal{S}_K$, so maximality yields $\tau(h S_m)\le 0$. Applying this to $h=z_K^{1/2}u z_K^{1/2}$ for every $u\in\MM_+$ with $u\le\1$ gives $\tau(u\,z_K^{1/2}S_m z_K^{1/2})\le 0$; since $\tau$ is faithful, $z_K^{1/2}S_m z_K^{1/2}\le 0$, i.e., $z_K^{1/2}A_m^{(\alpha)}(x)z_K^{1/2}\le\mu z_K$. Conjugating by $z_K^{1/2}$ and using $0\le z_K^2\le z_K$ gives
+\begin{equation}\label{eq:yeadon-quad}
+ z_K A_m^{(\alpha)}(x) z_K \le \mu z_K^2 \le \mu z_K
+ \qquad(1\le m\le K).
+\end{equation}
+
+Second, define the shifted tuple $(\hat{c}_1,\ldots,\hat{c}_K)\in\mathcal{S}_K$ by $\hat{c}_n:=\alpha^{-1}(c_{n+1}^*)$ for $1\le n\le K-1$ and $\hat{c}_K:=0$ (clearly $\sum_{n=1}^K \hat{c}_n=\alpha^{-1}(\sum_{n=2}^K c_n^*)\le\1$). Using $S_{n+1}=(x-\mu\1)+\alpha(S_n)$ and $\tau\circ\alpha=\tau$,
+\begin{align*}
+ \Phi_K(c^*)
+ &= \tau\big(c_1^*(x-\mu\1)\big) + \sum_{n=1}^{K-1}\tau\big(c_{n+1}^*(x-\mu\1)\big) + \sum_{n=1}^{K-1}\tau\big(c_{n+1}^*\alpha(S_n)\big) \\
+ &= \tau\big((\1-z_K)(x-\mu\1)\big) + \Phi_K(\hat{c}).
+\end{align*}
+By maximality, $\Phi_K(c^*)-\Phi_K(\hat{c})\ge 0$, and since $\tau((\1-z_K)x)=\tau(x^{1/2}(\1-z_K)x^{1/2})\le\tau(x)$, we obtain
+\begin{equation}\label{eq:yeadon-trace}
+ \tau(\1-z_K) \le \frac{\tau(x)}{\mu}
+ \qquad(\forall\,K\ge 1).
+\end{equation}
+
+Third, by $\sigma$-weak compactness of $\{z\in\MM:0\le z\le\1\}$, the sequence $(z_K)_{K\ge 1}$ admits a $\sigma$-weak cluster point $z_\infty\in\MM$ with $0\le z_\infty\le\1$: there is a subnet $(z_{K_\iota})$ converging $\sigma$-weakly to $z_\infty$ with $K_\iota\to\infty$. By normality of $\tau$, \eqref{eq:yeadon-trace} passes to $\tau(\1-z_\infty)\le\tau(x)/\mu$. Moreover, on norm-bounded subsets of $\MM\subseteq\BB(L^2(\MM,\tau))$, $\sigma$-weak convergence implies weak-operator convergence (since $\langle z\hat{a},\hat{b}\rangle=\tau(b^*za)=\tau((ab^*)z)$ is $\sigma$-weakly continuous for $a,b\in\MM$, and $\MM\hat{\1}$ is dense in $L^2(\MM,\tau)$). Fix any $m\ge 1$ and any $\xi,\zeta\in L^2(\MM,\tau)$ with $\|\zeta\|_2\le 1$, and put $B_m:=A_m^{(\alpha)}(x)^{1/2}\ge 0$. For all $\iota$ with $K_\iota\ge m$, \eqref{eq:yeadon-quad} gives $\|B_m z_{K_\iota}\xi\|_2^2\le\mu\langle z_{K_\iota}\xi,\xi\rangle$, whence
+\[
+ \big|\langle B_m z_\infty\xi,\zeta\rangle\big|^2
+ = \lim_\iota\big|\langle z_{K_\iota}\xi,B_m\zeta\rangle\big|^2
+ \le \liminf_\iota\|B_m z_{K_\iota}\xi\|_2^2
+ \le \lim_\iota\mu\langle z_{K_\iota}\xi,\xi\rangle
+ = \mu\langle z_\infty\xi,\xi\rangle.
+\]
+Taking the supremum over $\|\zeta\|_2\le 1$ yields $z_\infty A_m^{(\alpha)}(x)z_\infty\le\mu z_\infty$ for every $m\ge 1$.
+
+Finally, let $e:=\1_{(z_\infty\ge 1/2)}\in\PP(\MM)$. Since $\1-z_\infty\ge\frac{1}{2}(\1-e)$, we have $\tau(\1-e)\le 2\tau(\1-z_\infty)\le 2\tau(x)/\mu=4\tau(x)/\lambda$. By Borel functional calculus on the spectrum of $z_\infty$, the operator $w:=f(z_\infty)\in\MM_+$ where $f(t)=t^{-1}\1_{[1/2,1]}(t)$ satisfies $0\le w\le 2e$ and $wz_\infty=z_\infty w=e$. Conjugating $z_\infty A_m^{(\alpha)}(x)z_\infty\le\mu z_\infty$ by $w$ gives
+\[
+ e\,A_m^{(\alpha)}(x)\,e = w z_\infty A_m^{(\alpha)}(x) z_\infty w \le \mu\,w z_\infty w = \mu\,w e \le 2\mu\,e = \lambda e
+\]
+for all $m\ge 1$.
+\end{proof}
+
+\begin{lemma}[Operator Cauchy--Schwarz]\label{lem:op-cs}
+Let $(\MM,\tau)$ be a finite von Neumann algebra, $e\in\PP(\MM)$, and $a_1,\ldots,a_N,b_1,\ldots,b_N\in\MM$. Then
+\begin{equation}\label{eq:op-cs-bilat}
+ \left\|e\left(\frac{1}{N}\sum_{n=1}^N a_n b_n\right)e\right\|_\infty
+ \le \left\|e\left(\frac{1}{N}\sum_{n=1}^N a_n a_n^*\right)e\right\|_\infty^{1/2}
+     \left\|e\left(\frac{1}{N}\sum_{n=1}^N b_n^* b_n\right)e\right\|_\infty^{1/2}.
+\end{equation}
+Moreover, for any $M\ge 0$, if $\max_{1\le n\le N}\|a_n\|_\infty\le M$ (respectively $\max_{1\le n\le N}\|b_n\|_\infty\le M$), then
+\begin{equation}\label{eq:op-cs-onesided}
+\begin{aligned}
+ \left\|\left(\frac{1}{N}\sum_{n=1}^N a_n b_n\right)e\right\|_\infty
+ &\le M\left\|e\left(\frac{1}{N}\sum_{n=1}^N b_n^* b_n\right)e\right\|_\infty^{1/2}, \\
+ \left\|e\left(\frac{1}{N}\sum_{n=1}^N a_n b_n\right)\right\|_\infty
+ &\le M\left\|e\left(\frac{1}{N}\sum_{n=1}^N a_n a_n^*\right)e\right\|_\infty^{1/2}.
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any unit vectors $\xi,\eta\in L^2(\MM,\tau)$, Cauchy--Schwarz gives
+\begin{align*}
+ \left|\left\langle e\left(\frac{1}{N}\sum_{n=1}^N a_n b_n\right)e\xi,\eta\right\rangle\right|
+ &= \left|\frac{1}{N}\sum_{n=1}^N \langle b_n e\xi, a_n^* e\eta\rangle\right|
+ \le \left(\frac{1}{N}\sum_{n=1}^N\|b_n e\xi\|_2^2\right)^{1/2}
+     \left(\frac{1}{N}\sum_{n=1}^N\|a_n^* e\eta\|_2^2\right)^{1/2} \\
+ &= \left\langle e\left(\frac{1}{N}\sum_{n=1}^N b_n^* b_n\right)e\xi,\xi\right\rangle^{1/2}
+    \left\langle e\left(\frac{1}{N}\sum_{n=1}^N a_n a_n^*\right)e\eta,\eta\right\rangle^{1/2}.
+\end{align*}
+Taking the supremum over $\|\xi\|_2=\|\eta\|_2=1$ yields~\eqref{eq:op-cs-bilat}. For the first inequality in~\eqref{eq:op-cs-onesided}, when $\|a_n\|_\infty\le M$,
+\begin{align*}
+ \left\|\left(\frac{1}{N}\sum_{n=1}^N a_n b_n\right)e\xi\right\|_2
+ &\le \frac{1}{N}\sum_{n=1}^N \|a_n\|_\infty\|b_n e\xi\|_2 \\
+ &\le M\left(\frac{1}{N}\sum_{n=1}^N\|b_n e\xi\|_2^2\right)^{1/2}
+ = M\left\langle e\left(\frac{1}{N}\sum_{n=1}^N b_n^* b_n\right)e\xi,\xi\right\rangle^{1/2},
+\end{align*}
+and the second estimate follows by taking adjoints.
+\end{proof}
+
+\begin{lemma}[Yeadon transfer to admissible trajectories]\label{lem:yeadon-traj}
+Let $(\MM,\tau,\alpha)$ be a tracial $W^*$-system and let $a:\N\to\Z$ be Yeadon-admissible with growth (Definition~\ref{def:admissible-traj}) with parameters $(C,N_0)$. Then there exists a constant $C_a\ge 1$ (depending only on $a$) such that for every $x\in\MM_+$ and every $\lambda>0$, there exists $e\in\PP(\MM)$ satisfying
+\[
+ \tau(\1-e) \le \frac{C_a\,\tau(x)}{\lambda}
+ \qquad\text{and}\qquad
+ e\left(\frac{1}{N}\sum_{n=1}^N \alpha^{a(n)}(x)\right)e \le \lambda e
+ \quad\text{for all } N\ge 1.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $K_0:=\max\{1,\max_{1\le n\le N_0}|a(n)|\}$. For any $x\in\MM_+$, put
+\[
+ B_0(x):=\frac{1}{2K_0+1}\sum_{r=-K_0}^{K_0}\alpha^r(x)\in\MM_+,
+\]
+which satisfies $\tau(B_0(x))=\tau(x)$. For $1\le N<N_0$, $\frac{1}{N}\sum_{n=1}^N\alpha^{a(n)}(x)\le(2K_0+1)B_0(x)$. For $N\ge N_0$, write $R_N:=\lceil C|a(N)|\rceil\ge 0$. Splitting $[1,N]$ into $[1,N_0-1]$ and $[N_0,N]$ and grouping the latter by the value $r=a(n)\in[-R_N,R_N]$, Definition~\ref{def:admissible-traj}(iii) yields
+\begin{align*}
+ \frac{1}{N}\sum_{n=1}^N \alpha^{a(n)}(x)
+ &\le (2K_0+1)B_0(x) + \frac{1}{N}\sum_{r=-R_N}^{R_N} \#\{n\in[1,N]:a(n)=r\}\,\alpha^r(x) \\
+ &\le (2K_0+1)B_0(x) + \frac{C}{|a(N)|+1}\sum_{r=-R_N}^{R_N}\alpha^r(x) \\
+ &\le (2K_0+1)B_0(x) + 2C^2\Big(A_{R_N+1}^{(\alpha)}(x) + A_{R_N+1}^{(\alpha^{-1})}(x)\Big).
+\end{align*}
+Let $C_1:=\max\{2K_0+1,\,2C^2\}$. Apply Markov's inequality to $B_0(x)$ at level $\lambda/(3C_1)$ to get $e_0:=\1_{(B_0(x)\le\lambda/(3C_1))}$ with $\tau(\1-e_0)\le 3C_1\tau(x)/\lambda$, and apply Proposition~\ref{prop:yeadon} to $\alpha$ and $\alpha^{-1}$ at level $\lambda/(3C_1)$ to get $e_+,e_-\in\PP(\MM)$ each with $\tau(\1-e_\pm)\le 12 C_1\tau(x)/\lambda$. Setting $e:=e_0\wedge e_+\wedge e_-$ and using Lemma~\ref{lem:kaplansky} yields $\tau(\1-e)\le 27 C_1\tau(x)/\lambda$ and $e(\frac{1}{N}\sum_{n=1}^N\alpha^{a(n)}(x))e\le\lambda e$ for all $N\ge 1$.
+\end{proof}
+
+\section{Tracial Martingale Peeling and Polynomial-Phase Uniform Wiener--Wintner}\label{sec:uww}
+
+\subsection{Pure peeled slab-martingale concentration}\label{sec:slab-peeling}
+
+\begin{lemma}[Simultaneous polynomial-phase concentration for pure peeled blocks]\label{lem:peeled-poly}
+Let $(\MM,\tau,\alpha,\MM_0)$ be a filtered finite von Neumann algebra, let $L,K\ge 1$ be integers, and let $a:\N\to\Z$ be Yeadon-admissible with growth (parameters $C,N_0$). Suppose $(Y_n)_{n\ge 1}\subseteq\MM$ satisfies $\|Y_n\|_\infty\le 1$ for all $n\ge 1$, and there exists $N_1\ge N_0$ such that for every $n\ge N_1$,
+\[
+ Y_n \in \MM_{a(n)+L}
+ \qquad\text{and}\qquad
+ \E_{a(n)-K}[Y_n] = 0.
+\]
+Then for every $\varepsilon>0$, there exists $e\in\PP(\MM)$ with $\tau(\1-e)<\varepsilon$ such that simultaneously for every integer $d\ge 0$,
+\[
+ \lim_{N\to\infty}\sup_{\substack{P\in\R[n]\\ \deg P\le d}}
+ \max\left\{\left\|\left(\frac{1}{N}\sum_{n=1}^N e(P(n))\,Y_n\right)e\right\|_\infty,\;
+            \left\|e\left(\frac{1}{N}\sum_{n=1}^N e(P(n))\,Y_n\right)\right\|_\infty\right\} = 0.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $D:=L+K+1$. Fix an integer $d\ge 0$ and a tolerance $\eta\in(0,1)$. For any $N>N_1$, split the sum as
+\[
+ \frac{1}{N}\sum_{n=1}^N e(P(n))\,Y_n = \frac{1}{N}\sum_{n=1}^{N_1-1} e(P(n))\,Y_n + \sum_{b=0}^{D-1}\frac{1}{N}\sum_{\substack{N_1\le n\le N\\ a(n)\equiv b\pmod D}} e(P(n))\,Y_n.
+\]
+The first term has operator norm at most $N_1/N$, which is $\le\eta/4$ for all $N\ge 4N_1/\eta$.
+
+For each residue class $b\in\{0,\ldots,D-1\}$, let $R_N(b):=\{a(n):N_1\le n\le N,\ a(n)\equiv b\pmod D\}$, listed in \emph{strictly increasing} integer order $r_1<r_2<\cdots<r_J$. Since consecutive elements satisfy $r_j-r_{j-1}\ge D=L+K+1$, we have $r_{j-1}+L\le r_j-K-1<r_j-K$. For any real polynomial $P(n)=\sum_{\nu=0}^d\theta_\nu n^\nu$, define the slab sums
+\[
+ S_{j,b}(P) := \sum_{\substack{N_1\le n\le N\\ a(n)=r_j}} e(P(n))\,Y_n \qquad(1\le j\le J).
+\]
+Check the martingale property with respect to the increasing subalgebras $\NN_j:=\MM_{r_j+L}$ ($1\le j\le J$) and $\NN_0:=\MM_{r_1-K}$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+ \item $S_{j,b}(P)\in\MM_{r_j+L}=\NN_j$;
+ \item for $j\ge 2$, $\NN_{j-1}=\MM_{r_{j-1}+L}\subseteq\MM_{r_j-K}$, while for $j=1$, $\NN_0=\MM_{r_1-K}$; hence $\E_{\NN_{j-1}}[S_{j,b}(P)]=\E_{\NN_{j-1}}\big[\E_{r_j-K}[S_{j,b}(P)]\big]=0$ by $\C$-linearity of $\E_{r_j-K}$ and $\E_{r_j-K}[Y_n]=0$ whenever $a(n)=r_j$;
+ \item writing $m_N(r):=\#\{n\in[N_1,N]:a(n)=r\}$, we have $\|S_{j,b}(P)\|_\infty\le m_N(r_j)$.
+\end{enumerate}
+By Definition~\ref{def:admissible-traj}(iii), for all $N\ge N_1$, $\max_r m_N(r)\le C N/(|a(N)|+1)$, so the variance proxy satisfies
+\[
+ \sigma_{N,b}^2 := \sum_{j=1}^J m_N(r_j)^2
+ \le \left(\max_r m_N(r)\right)\sum_{j=1}^J m_N(r_j)
+ \le \frac{C N^2}{|a(N)|+1}.
+\]
+Applying Theorem~\ref{thm:nc-azuma}(b) to the martingale $\sum_{j=1}^J S_{j,b}(P)$ at threshold $\lambda=\frac{\eta N}{4D}$ (setting $p_{N,b}(P):=\1$ whenever the residue class $R_N(b)$ is empty, i.e.\ $J=0$ and $\sigma_{N,b}^2=0$) yields a projection $p_{N,b}(P)\in\PP(\MM)$ such that
+\begin{equation}\label{eq:slab-azuma-bound}
+ \tau\big(\1-p_{N,b}(P)\big) \le 4\exp\!\left(-\frac{\eta^2(|a(N)|+1)}{32 C D^2}\right)
+\end{equation}
+and $\max\big\{\big\|(\frac{1}{N}\sum_{j=1}^J S_{j,b}(P))p_{N,b}(P)\big\|_\infty,\big\|p_{N,b}(P)(\frac{1}{N}\sum_{j=1}^J S_{j,b}(P))\big\|_\infty\big\}\le\frac{\eta}{4D}$.
+
+Now construct a polynomial $\eta$-net. Since $e(P(n))$ depends only on $(\theta_0,\ldots,\theta_d)\in[0,1)^{d+1}$, let $\delta_\nu:=\frac{\eta}{8\pi(d+1)N^\nu}$ for $0\le\nu\le d$, and let $\mathcal{Q}_{N,d,\eta}$ be the finite set of polynomials $Q(n)=\sum_{\nu=0}^d (q_\nu\delta_\nu)n^\nu$ with integers $0\le q_\nu<\lceil 1/\delta_\nu\rceil$. Then
+\[
+ |\mathcal{Q}_{N,d,\eta}| \le \prod_{\nu=0}^d\left(\frac{8\pi(d+1)N^\nu}{\eta}+1\right) \le \left(\frac{30(d+1)N^d}{\eta}\right)^{d+1}.
+\]
+For every $P\in\R[n]$ with $\deg P\le d$, there exists $Q\in\mathcal{Q}_{N,d,\eta}$ whose coefficients modulo $1$ lie within $\delta_\nu$ of those of $P$, whence $|e(P(n))-e(Q(n))|\le 2\pi\sum_{\nu=0}^d \delta_\nu n^\nu\le\eta/4$ for all $1\le n\le N$. Thus
+\[
+ \left\|\frac{1}{N}\sum_{n=1}^N \big(e(P(n))-e(Q(n))\big)Y_n\right\|_\infty \le \frac{\eta}{4}.
+\]
+Set $p_{N,d,\eta}:=\bigwedge_{Q\in\mathcal{Q}_{N,d,\eta}}\bigwedge_{b=0}^{D-1} p_{N,b}(Q)\in\PP(\MM)$. By Lemma~\ref{lem:kaplansky} and~\eqref{eq:slab-azuma-bound},
+\[
+ \tau(\1-p_{N,d,\eta}) \le 4D\left(\frac{30(d+1)N^d}{\eta}\right)^{d+1}\exp\!\left(-\frac{\eta^2(|a(N)|+1)}{32 C D^2}\right).
+\]
+Because $|a(N)|/\log N\to\infty$ (Definition~\ref{def:admissible-traj}(ii)), for every fixed $d\ge 0$ and $\eta>0$ the right-hand side is $O(N^{-2})$ as $N\to\infty$ and therefore summable over $N$. For each $d\ge 0$ and integer $m\ge 1$ (putting $\eta_m:=2^{-m}$), choose $N^*(d,m)\ge\max\{N_1,\lceil 4N_1/\eta_m\rceil\}$ so large that
+\[
+ \sum_{N=N^*(d,m)}^\infty \tau(\1-p_{N,d,\eta_m}) < \frac{\varepsilon}{2^{d+m+2}},
+\]
+and define
+\[
+ e:=\bigwedge_{d=0}^\infty\bigwedge_{m=1}^\infty\bigwedge_{N=N^*(d,m)}^\infty p_{N,d,\eta_m}\in\PP(\MM).
+\]
+By Lemma~\ref{lem:kaplansky}, $\tau(\1-e)<\sum_{d=0}^\infty\sum_{m=1}^\infty \varepsilon 2^{-d-m-2}=\varepsilon/2<\varepsilon$. Moreover, for every $d\ge 0$, every $m\ge 1$, every $N\ge N^*(d,m)$, and every $P\in\R[n]$ with $\deg P\le d$, choosing $Q\in\mathcal{Q}_{N,d,\eta_m}$ as above gives
+\[
+ \left\|\left(\frac{1}{N}\sum_{n=1}^N e(P(n))\,Y_n\right)e\right\|_\infty
+ \le \frac{\eta_m}{4} + \frac{\eta_m}{4} + \sum_{b=0}^{D-1}\frac{\eta_m}{4D} = \frac{3\eta_m}{4} < 2^{-m},
+\]
+and the identical bound holds for $\left\|e\left(\frac{1}{N}\sum_{n=1}^N e(P(n))\,Y_n\right)\right\|_\infty$. Letting $m\to\infty$ completes the proof.
+\end{proof}
+
+\subsection{Telescoping relative to the tail subalgebra and proof of Theorem~\ref{thm:nc-uww}}\label{sec:proof-uww}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nc-uww}]
+By homogeneity we may assume $\|x_j\|_\infty\le 1$ for all $1\le j\le k$. Let $\sigma\in S_k$ be the permutation from Definition~\ref{def:admissible-traj} such that $a_{\sigma(j+1)}(n)-a_{\sigma(j)}(n)\to+\infty$ for all $1\le j\le k-1$. Put $\bar{x}_j:=\E_{\TT}[x_j]\in\TT$ and $\mathring{x}_j:=x_j-\bar{x}_j$, so $\|\bar{x}_j\|_\infty\le 1$, $\|\mathring{x}_j\|_\infty\le 2$, and $\E_{\TT}[\mathring{x}_j]=0$.
+
+We telescope the product discrepancy in \emph{descending order of $\sigma$}: for $r=k,k-1,\ldots,1$, replace the factor $x_{\sigma(r)}$ by $\bar{x}_{\sigma(r)}$ one at a time. Explicitly, for each $r\in\{1,\ldots,k\}$ define $u_j^{(r)}:=x_j$ if $\sigma^{-1}(j)<r$ and $u_j^{(r)}:=\bar{x}_j$ if $\sigma^{-1}(j)>r$, and put $u_{\sigma(r)}^{(r)}:=\mathring{x}_{\sigma(r)}$. Then
+\begin{equation}\label{eq:desc-telescope}
+ g_n = \sum_{r=1}^k g_n^{(r)},
+ \qquad
+ g_n^{(r)} := \prod_{j=1}^k \alpha^{a_j(n)}\big(u_j^{(r)}\big).
+\end{equation}
+Notice the crucial filtration ordering inside $g_n^{(r)}$:
+\begin{itemize}[leftmargin=2em]
+ \item Every factor $j$ with $\sigma^{-1}(j)>r$ has $u_j^{(r)}=\bar{x}_j\in\TT$, so $\alpha^{a_j(n)}(\bar{x}_j)\in\TT\subseteq\MM_s$ for \emph{every} $s\in\Z$ (by $\alpha$-invariance of $\TT$).
+ \item Every factor $j$ with $\sigma^{-1}(j)<r$ has $a_{\sigma(r)}(n)-a_j(n)\to+\infty$ as $n\to\infty$.
+\end{itemize}
+By Lemma~\ref{lem:kaplansky}, it suffices to prove the theorem for each single summand $g_n^{(r)}$ ($1\le r\le k$) with trace budget $\varepsilon/k$. Fix $r\in\{1,\ldots,k\}$, put $j_*:=\sigma(r)$, and write $g_n^{(r)}=\prod_{j=1}^k \alpha^{a_j(n)}(z_j)$ where $z_{j_*}=\mathring{x}_{j_*}$ has $\E_{\TT}[z_{j_*}]=0$ and every $z_j$ ($j\ne j_*$) lies either in $\TT$ (when $\sigma^{-1}(j)>r$) or equals $x_j$ (when $\sigma^{-1}(j)<r$).
+
+Fix an integer $m\ge 1$ and put $\varepsilon_m:=2^{-m}$. We approximate each $z_j$ depending on whether $j$ is an outer edge ($j\in\{1,k\}$) or an interior index ($2\le j\le k-1$):
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+ \item \emph{Case $x_1,\ldots,x_k\in\AAcal_{\unif}$ (all factors in $\AAcal_{\unif}$):} By Definition~\ref{def:k-filtration}(b), there exist integers $L_m,K_m\ge 1$ and elements $\tilde{z}_j\in\MM_{L_m}$ ($1\le j\le k$) such that $\|\tilde{z}_j\|_\infty\le 4$, $\|z_j-\tilde{z}_j\|_\infty\le\varepsilon_m/(4k)$, $\tilde{z}_j=z_j\in\TT$ whenever $\sigma^{-1}(j)>r$, and $\E_{-K_m}[\tilde{z}_{j_*}]=0$ (obtained by replacing an $\varepsilon_m/(16k)$-norm approximant $w\in\MM_{L_m}$ of $z_{j_*}$ by $w-\E_{-K_m}[w]$, since $\|\E_{-K_m}[w]\|_\infty\le\|\E_{-K_m}[w]-\E_{\TT}[w]\|_\infty+\|\E_{\TT}[w-z_{j_*}]\|_\infty\to\|\E_{\TT}[w-z_{j_*}]\|_\infty\le\varepsilon_m/(16k)$ as $K_m\to\infty$).
+ \item \emph{General case ($x_1,x_k\in\MM$ arbitrary, $x_2,\ldots,x_{k-1}\in\AAcal_{\unif}$, or $k\in\{1,2\}$):} Choose $L_m,K_m\ge 1$ as follows:
+ \begin{itemize}[leftmargin=1.6em]
+  \item For every interior index $j\in\{2,\ldots,k-1\}$, choose $\tilde{z}_j\in\MM_{L_m}$ as in (1) with $\|z_j-\tilde{z}_j\|_\infty\le\varepsilon_m/(4k)$, $\tilde{z}_j=z_j\in\TT$ if $\sigma^{-1}(j)>r$, and $\E_{-K_m}[\tilde{z}_j]=0$ if $j=j_*$.
+  \item For each outer-edge index $j\in\{1,k\}$, if $\sigma^{-1}(j)>r$ put $\tilde{z}_j:=z_j\in\TT$. If $\sigma^{-1}(j)<r$, put $\tilde{z}_j:=\E_{L_m}[z_j]\in\MM_{L_m}$. If $j=j_*$, put $\tilde{z}_{j_*}:=\E_{L_m}[z_{j_*}]-\E_{-K_m}[z_{j_*}]\in\MM_{L_m}$, which automatically satisfies $\E_{-K_m}[\tilde{z}_{j_*}]=0$ and $\|\tilde{z}_{j_*}\|_\infty\le 4$. By Proposition~\ref{prop:cond-exp}(b), we may choose $L_m,K_m$ large enough that the outer-edge $L^2$-errors $r_{j,m}:=z_j-\tilde{z}_j$ ($j\in\{1,k\}$) satisfy
+  \begin{equation}\label{eq:outer-l2}
+   \|r_{j,m}\|_2^2 \le \frac{\varepsilon\,\varepsilon_m^2}{64 k C_* 2^{4k+m}},
+  \end{equation}
+  where $C_*:=\max\{C_{a_1},C_{a_k}\}$ is the larger constant from Lemma~\ref{lem:yeadon-traj}.
+ \end{itemize}
+\end{enumerate}
+
+Define the pure peeled product $\widetilde{Y}_n^{(m)}:=\prod_{j=1}^k \alpha^{a_j(n)}(\tilde{z}_j)$. Then $\|\widetilde{Y}_n^{(m)}\|_\infty\le 4^k$. Because $a_{j_*}(n)-a_j(n)\to+\infty$ for every $j$ with $\sigma^{-1}(j)<r$, there exists $N_1(m)$ such that $a_j(n)+L_m\le a_{j_*}(n)-K_m$ for all $n\ge N_1(m)$ and all $j$ with $\sigma^{-1}(j)<r$. Consequently, for every $n\ge N_1(m)$:
+\begin{itemize}[leftmargin=2em]
+ \item Every factor $\alpha^{a_j(n)}(\tilde{z}_j)$ with $j\ne j_*$ lies in $\MM_{a_{j_*}(n)-K_m}$ (either because $\tilde{z}_j\in\TT\subseteq\MM_{a_{j_*}(n)-K_m}$ when $\sigma^{-1}(j)>r$, or because $\tilde{z}_j\in\MM_{L_m}$ and $a_j(n)+L_m\le a_{j_*}(n)-K_m$ when $\sigma^{-1}(j)<r$).
+ \item Hence $\widetilde{Y}_n^{(m)}\in\MM_{a_{j_*}(n)+L_m}$ and, by the two-sided bimodule property of $\E_{a_{j_*}(n)-K_m}$ (Proposition~\ref{prop:cond-exp}(a)(ii)),
+ \[
+  \E_{a_{j_*}(n)-K_m}\big[\widetilde{Y}_n^{(m)}\big]
+  = \left(\prod_{j<j_*}\alpha^{a_j(n)}(\tilde{z}_j)\right)\,\underbrace{\E_{a_{j_*}(n)-K_m}\big[\alpha^{a_{j_*}(n)}(\tilde{z}_{j_*})\big]}_{=\,\alpha^{a_{j_*}(n)}(\E_{-K_m}[\tilde{z}_{j_*}])\,=\,0}\,\left(\prod_{j>j_*}\alpha^{a_j(n)}(\tilde{z}_j)\right) = 0.
+ \]
+\end{itemize}
+Therefore Lemma~\ref{lem:peeled-poly} applies to $4^{-k}\widetilde{Y}_n^{(m)}$ (with trajectory $a_{j_*}$), yielding a projection $p_m\in\PP(\MM)$ with $\tau(\1-p_m)<\frac{\varepsilon}{4k\cdot 2^m}$ on which
+\[
+ \lim_{N\to\infty}\sup_{\deg P\le d}\max\left\{\left\|\left(\frac{1}{N}\sum_{n=1}^N e(P(n))\widetilde{Y}_n^{(m)}\right)p_m\right\|_\infty,\;\left\|p_m\left(\frac{1}{N}\sum_{n=1}^N e(P(n))\widetilde{Y}_n^{(m)}\right)\right\|_\infty\right\} = 0
+\]
+simultaneously for all $d\ge 0$.
+
+Now control the approximation difference $g_n^{(r)}-\widetilde{Y}_n^{(m)}$ by telescoping the $k$ factors:
+\[
+ g_n^{(r)} - \widetilde{Y}_n^{(m)}
+ = \alpha^{a_1(n)}(r_{1,m})\,U_n^{(m)} + V_n^{(m)}\,\alpha^{a_k(n)}(r_{k,m}) + R_n^{(m,\mathrm{int})},
+\]
+where $\|U_n^{(m)}\|_\infty\le 4^{k-1}$, $\|V_n^{(m)}\|_\infty\le 4^{k-1}$, and $\|R_n^{(m,\mathrm{int})}\|_\infty\le 4^{k-1}\varepsilon_m$ (when $k=1$, only one edge term appears; when $k=2$, $R_n^{(m,\mathrm{int})}=0$; in Case (1), the sum of all three terms has operator norm $\le 4^{k-1}\varepsilon_m$).
+
+In Case (1) (all $x_j\in\AAcal_{\unif}$), set $e:=\bigwedge_{m=1}^\infty p_m$; then $\tau(\1-e)<\varepsilon/(4k)$ and for every $m\ge 1$ and $d\ge 0$,
+\[
+ \limsup_{N\to\infty}\sup_{\deg P\le d}\max\left\{\left\|\left(\frac{1}{N}\sum_{n=1}^N e(P(n))g_n^{(r)}\right)e\right\|_\infty,\;\left\|e\left(\frac{1}{N}\sum_{n=1}^N e(P(n))g_n^{(r)}\right)\right\|_\infty\right\} \le 4^{k-1}\varepsilon_m,
+\]
+proving part (c) for $x_1,\ldots,x_k\in\AAcal_{\unif}$.
+
+In Case (2), apply Lemma~\ref{lem:yeadon-traj} to $\alpha$ along $a_1$ on $r_{1,m}r_{1,m}^*\in\MM_+$ (with $\tau(r_{1,m}r_{1,m}^*)=\|r_{1,m}\|_2^2$) and along $a_k$ on $r_{k,m}^*r_{k,m}\in\MM_+$ at level $\lambda_m:=4^{-2k}\varepsilon_m^2$. By~\eqref{eq:outer-l2}, we obtain projections $e_{m,1},e_{m,2}\in\PP(\MM)$ with $\tau(\1-e_{m,i})\le\frac{\varepsilon}{4k\cdot 2^m}$ such that for all $N\ge 1$,
+\begin{align*}
+ \left\|e_{m,1}\left(\frac{1}{N}\sum_{n=1}^N \alpha^{a_1(n)}(r_{1,m}r_{1,m}^*)\right)e_{m,1}\right\|_\infty &\le 4^{-2k}\varepsilon_m^2, \\
+ \left\|e_{m,2}\left(\frac{1}{N}\sum_{n=1}^N \alpha^{a_k(n)}(r_{k,m}^*r_{k,m})\right)e_{m,2}\right\|_\infty &\le 4^{-2k}\varepsilon_m^2.
+\end{align*}
+Put $e:=\bigwedge_{m=1}^\infty(p_m\wedge e_{m,1}\wedge e_{m,2})\in\PP(\MM)$. By Lemma~\ref{lem:kaplansky}, $\tau(\1-e)<\frac{3\varepsilon}{4k}<\frac{\varepsilon}{k}$. For every $m\ge 1$, every $N\ge 1$, and every $P\in\R[n]$, Lemma~\ref{lem:op-cs} gives
+\[
+ \left\|e\left(\frac{1}{N}\sum_{n=1}^N e(P(n))\,\alpha^{a_1(n)}(r_{1,m})U_n^{(m)}\right)e\right\|_\infty
+ \le 4^{k-1}\left\|e\left(\frac{1}{N}\sum_{n=1}^N\alpha^{a_1(n)}(r_{1,m}r_{1,m}^*)\right)e\right\|_\infty^{1/2} \le \varepsilon_m,
+\]
+and identically $\left\|e\left(\frac{1}{N}\sum_{n=1}^N e(P(n))\,V_n^{(m)}\alpha^{a_k(n)}(r_{k,m})\right)e\right\|_\infty\le\varepsilon_m$. Combining with the convergence of $\widetilde{Y}_n^{(m)}$ on $p_m\ge e$ yields
+\[
+ \limsup_{N\to\infty}\sup_{\deg P\le d}\left\|e\left(\frac{1}{N}\sum_{n=1}^N e(P(n))\,g_n^{(r)}\right)e\right\|_\infty \le (2+4^{k-1})\varepsilon_m
+ \qquad(\forall\,m\ge 1,\ \forall\,d\ge 0).
+\]
+Letting $m\to\infty$ proves parts (a) and (b). Finally, when $k=1$ (for arbitrary $x_1\in\MM$), the single error term $r_{1,m}$ is controlled on \emph{both} sides by applying Lemma~\ref{lem:yeadon-traj} to both $r_{1,m}^*r_{1,m}$ and $r_{1,m}r_{1,m}^*$ together with~\eqref{eq:op-cs-onesided}, yielding the two-sided a.u.\ statement of part (c).
+\end{proof}
+
+\begin{proposition}[Examples of filtration-separated trajectories]\label{prop:traj-examples}
+Each of the following is Yeadon-admissible with growth (Definition~\ref{def:admissible-traj}):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+ \item any nonzero linear sequence $a(n)=cn$ ($c\in\Z\setminus\{0\}$);
+ \item any Beatty sequence $a(n)=\lfloor\theta n+\beta\rfloor$ ($\theta\in\R\setminus\{0\}$, $\beta\in\R$);
+ \item any sublinear concave regular-variation sequence $a(n)=\pm\lfloor c n^\gamma(\log n)^\beta\rfloor$ ($c>0$, $0<\gamma<1$, $\beta\in\R$, for $n\ge 2$, with $a(1)\in\Z$ arbitrary).
+\end{enumerate}
+Consequently, any $k$-tuple of such sequences whose pairwise differences diverge to $\pm\infty$ is filtration-separated.
+\end{proposition}
+
+\begin{proof}
+Items (i) and (ii) are immediate: for $a(n)=\lfloor\theta n+\beta\rfloor$ ($\theta\ne 0$), each integer $r$ is attained at most $\lceil 1/|\theta|\rceil$ times, $|a(N)|=|\theta|N+O(1)$, and $|a(N)|/\log N\to\infty$.
+
+For (iii), without loss of generality take the $+$ sign and put $\phi(t):=c t^\gamma(\log t)^\beta$ for $t\ge 2$. Then
+\[
+ \phi'(t) = c t^{\gamma-1}(\log t)^\beta\left(\gamma+\frac{\beta}{\log t}\right),
+ \qquad
+ \phi''(t) = c t^{\gamma-2}(\log t)^\beta\left(\gamma(\gamma-1) + O\!\left(\frac{1}{\log t}\right)\right).
+\]
+Since $0<\gamma<1$, there exists $t_1\ge 3$ such that $\phi'(t)\ge\frac{\gamma}{2}\frac{\phi(t)}{t}>0$ and $\phi''(t)<0$ for all $t\ge t_1$. Thus $a(n)=\lfloor\phi(n)\rfloor$ is non-decreasing for $n\ge t_1$, $a(N)\ge\frac{1}{2}\phi(N)$ for large $N$, and $a(N)/\log N\to\infty$ since $\gamma>0$. Moreover, because $\phi'$ is strictly decreasing on $[t_1,\infty)$, for any $N\ge t_1$ and any $r\in\Z$, the set $\{t\in[t_1,N]:r\le\phi(t)<r+1\}$ is an interval of length at most $1/\phi'(N)$, whence
+\[
+ \#\{n\in[t_1,N]:\lfloor\phi(n)\rfloor=r\} \le \frac{1}{\phi'(N)}+1 \le \frac{2}{\gamma}\frac{N}{\phi(N)}+1 \le \left(\frac{2}{\gamma}+2\right)\frac{N}{a(N)+1}
+\]
+for all sufficiently large $N$. Adding the fixed finite set $[1,t_1)$ increases the multiplicity by at most $t_1\le t_1 N/(a(N)+1)$ (since $a(N)\le N$ eventually as $\gamma<1$), verifying Definition~\ref{def:admissible-traj}(i)--(iii).
+\end{proof}
+
+\section{Noncommutative BFKO Criterion and Universal Quantum Return Times}\label{sec:return-times}
+
+\subsection{Proof of the noncommutative BFKO criterion}\label{sec:proof-bfko}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nc-bfko}]
+We first establish the weak-$(1,1)$ maximal estimate for arbitrary $a\in\ell^\infty(\N)$, $y\in\NN$, and $\lambda>0$ (if $\|a\|_\infty=0$ or $\|y\|_1=0$, take $q=\1_{\NN}$). Decompose $y=u+iv$ with $u=\frac{y+y^*}{2},v=\frac{y-y^*}{2i}\in\NN^{\sa}$, and split $u=u_+-u_-$, $v=v_+-v_-$ into their positive and negative parts in $\NN_+$, so $|u|=u_++u_-$ and $|v|=v_++v_-$. We claim $\|u\|_1=\sigma(|u|)\le\|y\|_1$ and $\|v\|_1\le\|y\|_1$. Indeed, let $u=w|u|$ be the polar decomposition of $u$ ($\|w\|_\infty\le 1$) and $y=V|y|$ that of $y$. For any $z\in\NN$ with $\|z\|_\infty\le 1$, Cauchy--Schwarz in $L^2(\NN,\sigma)$ gives
+\[
+ |\sigma(zy)| = \big|\sigma\big((zV|y|^{1/2})|y|^{1/2}\big)\big| \le \|zV|y|^{1/2}\|_2\||y|^{1/2}\|_2 \le \|z\|_\infty\sigma(|y|) = \|z\|_\infty\|y\|_1,
+\]
+and identically $|\sigma(zy^*)|\le\|z\|_\infty\sigma(|y^*|)=\|z\|_\infty\|y\|_1$ (since $|y^*|=V|y|V^*$ implies $\sigma(|y^*|)=\sigma(|y|)$). Hence $\sigma(|u|)=\sigma(w^*u)=\frac{1}{2}\sigma(w^*y)+\frac{1}{2}\sigma(w^*y^*)\le\|y\|_1$, and likewise $\sigma(|v|)\le\|y\|_1$.
+
+Put $Y:=|u|+|v|\in\NN_+$, so $\sigma(\beta(Y))=\sigma(Y)\le 2\|y\|_1$. Writing $a(n)=a_1(n)+i a_2(n)$ with $a_1,a_2\in\R$ and $|a_s(n)|\le\|a\|_\infty$, observe that for each $n$ the operator inequalities $-\|a\|_\infty|u|\le a_s(n)(u_+-u_-)\le\|a\|_\infty|u|$ hold in $\NN^{\sa}$ (since $u_\pm\ge 0$). Averaging over $1\le n\le N$ (noting $\frac{1}{N}\sum_{n=1}^N \beta^n(|u|)=A_N^{(\beta)}(\beta(|u|))$) and compressing by any $q\in\PP(\NN)$ gives
+\[
+ \left\|q\left(\frac{1}{N}\sum_{n=1}^N a_s(n)\beta^n(u)\right)q\right\|_\infty \le \|a\|_\infty\big\|q A_N^{(\beta)}(\beta(|u|))q\big\|_\infty \le \|a\|_\infty\big\|q A_N^{(\beta)}(\beta(Y))q\big\|_\infty
+\]
+for $s=1,2$, and the identical bound holds with $v$ in place of $u$. Summing the four real/imaginary pieces gives $\|q A_N^{(a)}(y)q\|_\infty\le 4\|a\|_\infty\|q A_N^{(\beta)}(\beta(Y))q\|_\infty$ for every $N\ge 1$. Applying Proposition~\ref{prop:yeadon} to $\beta$ on $\beta(Y)$ at level $\mu:=\lambda/(4\|a\|_\infty)$ yields $q\in\PP(\NN)$ with $\sigma(\1_{\NN}-q)\le 4\sigma(\beta(Y))/\mu\le 32\|a\|_\infty\|y\|_1/\lambda$ and $\sup_{N\ge 1}\|q A_N^{(a)}(y)q\|_\infty\le\lambda$.
+
+We now prove two-sided a.u.\ convergence of $A_N^{(a)}(y)\to 0$ for every $a\in\WW_0^{\mathrm{nc}}(\Z)$ and $y\in\NN$. By scaling assume $\|y\|_\infty\le 1$.
+
+\emph{Step 1: $a\in\WW_0^{\mathrm{core}}(\Z)$.} Let $U\in\Un(L^2(\NN,\sigma))$ be the Koopman unitary $U\hat{z}:=\widehat{\beta(z)}$. Expanding the GNS norm squared of $A_N:=A_N^{(a)}(y)$ gives
+\begin{align}
+ \sigma(|A_N|^2) = \left\|\frac{1}{N}\sum_{n=1}^N a(n)U^n\hat{y}\right\|_2^2
+ &= \frac{1}{N^2}\sum_{m,n=1}^N \overline{a(m)}\,a(n)\,\langle U^{n-m}\hat{y},\hat{y}\rangle \nonumber \\
+ &= \frac{1}{N}\sum_{|r|<N} \langle U^r\hat{y},\hat{y}\rangle\left(\frac{1}{N}\sum_{\substack{1\le n\le N\\ 1\le n+r\le N}}\overline{a(n)}\,a(n+r)\right)
+ \le \|y\|_2^2\,\Gamma_N(a). \label{eq:bfko-l2}
+\end{align}
+Applying~\eqref{eq:bfko-l2} to $A_N^*=A_N^{(\bar{a})}(y^*)$ and noting $\Gamma_N(\bar{a})=\Gamma_N(a)$ also gives $\sigma(|A_N^*|^2)\le\|y\|_2^2\Gamma_N(a)$.
+
+Fix $\varepsilon>0$. For each integer $k\ge 1$, put $\delta_k:=\frac{2^{-k}}{4(\|a\|_\infty+1)}$ and $N_{k,m}:=\lfloor(1+\delta_k)^m\rfloor$. By Markov's inequality on $|A_{N_{k,m}}|^2$ and $|A_{N_{k,m}}^*|^2$,
+\[
+ \sigma\big(\1_{(|A_{N_{k,m}}|>2^{-k})}\big) + \sigma\big(\1_{(|A_{N_{k,m}}^*|>2^{-k})}\big) \le 2\cdot 4^k\|y\|_2^2\,\Gamma_{N_{k,m}}(a).
+\]
+Since $a\in\WW_0^{\mathrm{core}}(\Z)$, the right-hand side is summable in $m$. Choose $m_0(k)$ large enough that $(N_{k,m+1}-N_{k,m})/N_{k,m}\le 2\delta_k$ for all $m\ge m_0(k)$ and $\sum_{m=m_0(k)}^\infty 2\cdot 4^k\|y\|_2^2\Gamma_{N_{k,m}}(a)<\varepsilon 2^{-k-1}$. Set
+\[
+ q := \bigwedge_{k=1}^\infty\bigwedge_{m=m_0(k)}^\infty \Big(\1_{(|A_{N_{k,m}}|\le 2^{-k})}\wedge\1_{(|A_{N_{k,m}}^*|\le 2^{-k})}\Big)\in\PP(\NN).
+\]
+By Lemma~\ref{lem:kaplansky}, $\sigma(\1_{\NN}-q)<\varepsilon/2<\varepsilon$. For any $k\ge 1$ and any $N\ge N_{k,m_0(k)}$, pick $m\ge m_0(k)$ with $N_{k,m}\le N<N_{k,m+1}$. Then
+\[
+ \left\|A_N - \frac{N_{k,m}}{N}A_{N_{k,m}}\right\|_\infty
+ \le \frac{N_{k,m+1}-N_{k,m}}{N_{k,m}}\|a\|_\infty\|y\|_\infty \le 2\delta_k\|a\|_\infty \le 2^{-k-1},
+\]
+whence $\max\{\|A_N q\|_\infty,\|q A_N\|_\infty\}\le 2^{-k}+2^{-k-1}<2^{1-k}$. Letting $k\to\infty$ proves two-sided a.u.\ convergence for $a\in\WW_0^{\mathrm{core}}(\Z)$, and hence by linearity and Lemma~\ref{lem:kaplansky} for all $a\in\operatorname{span}_{\C}\WW_0^{\mathrm{core}}(\Z)$.
+
+\emph{Step 2: General $a\in\WW_0^{\mathrm{nc}}(\Z)$.} Fix $\varepsilon>0$. For each integer $k\ge 1$, choose $b_k\in\operatorname{span}_{\C}\WW_0^{\mathrm{core}}(\Z)$ with $\limsup_{N\to\infty}\frac{1}{N}\sum_{n=1}^N |a(n)-b_k(n)|<2^{-k}$, and apply Step 1 to $b_k$ to obtain $q_k\in\PP(\NN)$ with $\sigma(\1_{\NN}-q_k)<\varepsilon 2^{-k}$ such that $\max\{\|A_N^{(b_k)}(y)q_k\|_\infty,\|q_k A_N^{(b_k)}(y)\|_\infty\}\to 0$. Put $q:=\bigwedge_{k=1}^\infty q_k\in\PP(\NN)$. By Lemma~\ref{lem:kaplansky}, $\sigma(\1_{\NN}-q)<\varepsilon$, and for every $k\ge 1$,
+\[
+ \limsup_{N\to\infty}\max\big\{\|A_N^{(a)}(y)q\|_\infty,\,\|q A_N^{(a)}(y)\|_\infty\big\}
+ \le \limsup_{N\to\infty}\frac{1}{N}\sum_{n=1}^N |a(n)-b_k(n)|\|y\|_\infty \le 2^{-k}.
+\]
+Letting $k\to\infty$ completes the proof.
+\end{proof}
+
+\subsection{Self-correlation peeling and universal quantum return times}\label{sec:proof-quantum-return}
+
+\begin{proposition}[Noncommutative self-correlation peeling]\label{prop:self-corr}
+Let $(\MM,\tau,\alpha,\MM_0)$ be a filtered finite von Neumann algebra with tail $\TT$, let $c_1,\ldots,c_k\in\Z\setminus\{0\}$ be distinct nonzero integers ordered by $\sigma\in S_k$ so that $c_{\sigma(1)}<c_{\sigma(2)}<\cdots<c_{\sigma(k)}$, and fix $r_0\in\{1,\ldots,k\}$ with $j_*:=\sigma(r_0)$. Let $L,K\ge 1$ be integers and suppose $\tilde{z}_1,\ldots,\tilde{z}_k\in\MM$ satisfy:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+ \item $\|\tilde{z}_j\|_\infty\le 1$ for all $j$;
+ \item $\tilde{z}_j\in\TT$ whenever $\sigma^{-1}(j)>r_0$;
+ \item $\tilde{z}_j\in\MM_L$ whenever $\sigma^{-1}(j)\le r_0$; and
+ \item $\E_{-K}[\tilde{z}_{j_*}]=0$.
+\end{enumerate}
+Set $\widetilde{Y}_n:=\prod_{j=1}^k \alpha^{c_j n}(\tilde{z}_j)$ ($n\ge 1$) and, for $N\ge 1$ and $|r|<N$, define the self-correlation average
+\[
+ C_{N,r} := \frac{1}{N}\sum_{\substack{1\le n\le N\\ 1\le n+r\le N}} \widetilde{Y}_n^*\,\widetilde{Y}_{n+r} \in \MM.
+\]
+Then for every $\varepsilon>0$, there exist a projection $p\in\PP(\MM)$ with $\tau(\1-p)<\varepsilon$ and a constant $N^*\ge 1$ such that
+\begin{equation}\label{eq:self-corr-decay}
+ \frac{1}{N}\sum_{|r|<N} \|p\,C_{N,r}\,p\|_\infty \le \frac{2(L+K+1)}{N} + 2 N^{-1/4}
+ \qquad\text{for all } N\ge N^*.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set $D:=L+K+1$, $R_0:=D$, and $N_1:=D$. Observe first that for any $1\le s<N$, substituting $m=n-s$ yields
+\[
+ C_{N,-s} = \frac{1}{N}\sum_{n=1+s}^N \widetilde{Y}_n^*\widetilde{Y}_{n-s} = \frac{1}{N}\sum_{m=1}^{N-s} \widetilde{Y}_{m+s}^*\widetilde{Y}_m = C_{N,s}^*,
+\]
+so $\|p C_{N,-s} p\|_\infty=\|p C_{N,s} p\|_\infty$. Thus it suffices to bound $\|p C_{N,r} p\|_\infty$ for $R_0\le r<N$ (since the $2R_0-1$ terms $|r|<R_0$ each have operator norm at most $1$, contributing at most $2R_0/N$ to the left-hand side of~\eqref{eq:self-corr-decay}).
+
+Fix $N>N_1+R_0$ and $R_0\le r<N$. Write
+\[
+ C_{N,r} = \frac{1}{N}\sum_{n=1}^{\min\{N_1-1,N-r\}}\widetilde{Y}_n^*\widetilde{Y}_{n+r} + \sum_{b=0}^{D-1}\frac{1}{N}\sum_{\substack{N_1\le n\le N-r\\ n\equiv b\pmod D}} \widetilde{Y}_n^*\widetilde{Y}_{n+r}.
+\]
+The first sum has operator norm at most $N_1/N$. We distinguish the two possible signs of $c_{j_*}\in\Z\setminus\{0\}$.
+
+\emph{Case 1: $c_{j_*}>0$.} For every $n\ge N_1$ and $r\ge R_0$, check the filtration level of every factor in $\widetilde{Y}_n^*\widetilde{Y}_{n+r}$ relative to $s(n,r):=c_{j_*}(n+r)-K$:
+\begin{itemize}[leftmargin=2em]
+ \item In $\widetilde{Y}_{n+r}$, every factor with $\sigma^{-1}(j)>r_0$ lies in $\TT\subseteq\MM_{s(n,r)}$, while every factor with $\sigma^{-1}(j)<r_0$ has $c_j\le c_{j_*}-1$, so $c_j(n+r)+L\le c_{j_*}(n+r)-(n+r)+L\le s(n,r)$ since $n+r\ge N_1+R_0>L+K$.
+ \item In $\widetilde{Y}_n^*$, every factor with $\sigma^{-1}(j)>r_0$ lies in $\TT\subseteq\MM_{s(n,r)}$, while every factor with $\sigma^{-1}(j)\le r_0$ has $c_j\le c_{j_*}$, so $c_j n+L\le c_{j_*}n+L = c_{j_*}(n+r)-c_{j_*}r+L\le c_{j_*}(n+r)-r+L\le s(n,r)$ since $r\ge L+K+1$.
+\end{itemize}
+Hence $\widetilde{Y}_n^*\widetilde{Y}_{n+r}\in\MM_{c_{j_*}(n+r)+L}$ and, by the two-sided bimodule property of $\E_{s(n,r)}$ (Proposition~\ref{prop:cond-exp}(a)(ii)) together with $\E_{-K}[\tilde{z}_{j_*}]=0$, we obtain $\E_{s(n,r)}[\widetilde{Y}_n^*\widetilde{Y}_{n+r}]=0$. For each residue class $b\in\{0,\ldots,D-1\}$, list $\{n\in[N_1,N-r]:n\equiv b\pmod D\}$ in \emph{increasing} order $n_1<n_2<\cdots<n_J$ ($J\le N/D$). Since $n_i-n_{i-1}=D=L+K+1$, we have $c_{j_*}(n_{i-1}+r)+L\le c_{j_*}(n_i+r)-D+L<s(n_i,r)$, so $(\widetilde{Y}_{n_i}^*\widetilde{Y}_{n_i+r})_{i=1}^J$ is a noncommutative martingale difference sequence of norm $\le 1$ with respect to $\NN_i:=\MM_{c_{j_*}(n_i+r)+L}$ ($\NN_0:=\MM_{s(n_1,r)}$).
+
+\emph{Case 2: $c_{j_*}<0$.} Put $s(n):=c_{j_*}n-K$. For every $n\ge N_1$ and $r\ge R_0$, the highest-level non-tail factor in $\widetilde{Y}_n^*\widetilde{Y}_{n+r}$ is $\alpha^{c_{j_*}n}(\tilde{z}_{j_*}^*)$ inside $\widetilde{Y}_n^*$:
+\begin{itemize}[leftmargin=2em]
+ \item In $\widetilde{Y}_n^*$, every factor with $\sigma^{-1}(j)>r_0$ lies in $\TT\subseteq\MM_{s(n)}$, while every factor with $\sigma^{-1}(j)<r_0$ has $c_j\le c_{j_*}-1$, so $c_j n+L\le c_{j_*}n-n+L\le s(n)$.
+ \item In $\widetilde{Y}_{n+r}$, every factor with $\sigma^{-1}(j)>r_0$ lies in $\TT\subseteq\MM_{s(n)}$, while every factor with $\sigma^{-1}(j)\le r_0$ has $c_j\le c_{j_*}<0$, so $c_j(n+r)+L\le c_{j_*}(n+r)+L = c_{j_*}n-|c_{j_*}|r+L\le c_{j_*}n-r+L\le s(n)$.
+\end{itemize}
+Since $\E_{-K}[\tilde{z}_{j_*}^*]=(\E_{-K}[\tilde{z}_{j_*}])^*=0$, the two-sided bimodule property gives $\widetilde{Y}_n^*\widetilde{Y}_{n+r}\in\MM_{c_{j_*}n+L}$ and $\E_{s(n)}[\widetilde{Y}_n^*\widetilde{Y}_{n+r}]=0$. Listing $\{n\in[N_1,N-r]:n\equiv b\pmod D\}$ in \emph{decreasing} order $n_1>n_2>\cdots>n_J$ ($J\le N/D$), the levels $c_{j_*}n_i$ increase strictly with step $|c_{j_*}|D\ge L+K+1$, so $c_{j_*}n_{i-1}+L<s(n_i)$ and $(\widetilde{Y}_{n_i}^*\widetilde{Y}_{n_i+r})_{i=1}^J$ is again a noncommutative martingale difference sequence of norm $\le 1$ with respect to $\NN_i:=\MM_{c_{j_*}n_i+L}$ ($\NN_0:=\MM_{s(n_1)}$).
+
+In both cases, applying Theorem~\ref{thm:nc-azuma}(b) to the $b$-th residue sum at threshold $\lambda=\frac{N^{3/4}}{2D}$ with $\sigma^2=J\le N/D$ (setting $p_{N,r,b}:=\1$ whenever $J=0$, i.e.\ when the residue class in $[N_1,N-r]$ is empty) produces a projection $p_{N,r,b}\in\PP(\MM)$ such that
+\[
+ \tau(\1-p_{N,r,b}) \le 4\exp\!\left(-\frac{N^{3/2}}{8 D^2 (N/D)}\right) = 4\exp\!\left(-\frac{N^{1/2}}{8D}\right)
+\]
+and $\left\|\big(\frac{1}{N}\sum_{i=1}^J \widetilde{Y}_{n_i}^*\widetilde{Y}_{n_i+r}\big)p_{N,r,b}\right\|_\infty\le\frac{1}{2D}N^{-1/4}$. Choose $N^*\ge N_1+R_0+1$ so large that $N_1/N\le\frac{1}{2}N^{-1/4}$ for all $N\ge N^*$ and
+\[
+ \sum_{N=N^*}^\infty 4DN\exp\!\left(-\frac{N^{1/2}}{8D}\right) < \varepsilon,
+\]
+and define $p:=\bigwedge_{N=N^*}^\infty\bigwedge_{r=R_0}^{N-1}\bigwedge_{b=0}^{D-1} p_{N,r,b}\in\PP(\MM)$. By Lemma~\ref{lem:kaplansky}, $\tau(\1-p)<\varepsilon$, and for every $N\ge N^*$ and every $R_0\le r<N$,
+\[
+ \|p\,C_{N,r}\,p\|_\infty \le \|C_{N,r}\,p\|_\infty \le \frac{N_1}{N} + \sum_{b=0}^{D-1}\frac{1}{2D}N^{-1/4} \le N^{-1/4}.
+\]
+Combining $|r|<R_0$, $R_0\le r<N$, and $-N<r\le -R_0$ yields~\eqref{eq:self-corr-decay}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quantum-return}]
+By scaling assume $\|x_j\|_\infty\le 1$ for all $1\le j\le k$. Exactly as in the proof of Theorem~\ref{thm:nc-uww}, apply the descending telescope~\eqref{eq:desc-telescope} along the permutation $\sigma\in S_k$ with $c_{\sigma(1)}<\cdots<c_{\sigma(k)}$ to write $g_n=\sum_{r=1}^k g_n^{(r)}$. For each integer $m\ge 1$ ($\varepsilon_m:=2^{-m}$) and each $r\in\{1,\ldots,k\}$, perform the analogous approximation of $g_n^{(r)}$ by a pure peeled product $\widetilde{Y}_n^{(m,r)}$ (with $\|\widetilde{Y}_n^{(m,r)}\|_\infty\le 4^k$, parameters $L_{m,r},K_{m,r}\ge 1$), choosing the operator-norm tolerance for each norm-approximated factor in $\AAcal_{\unif}$ to be $\varepsilon_m/(4k^2)$:
+\begin{equation}\label{eq:ret-decomp}
+ g_n = \sum_{r=1}^k \widetilde{Y}_n^{(m,r)} + \sum_{r=1}^k \Big(\alpha^{c_1 n}(r_{1,m,r})U_n^{(m,r)} + V_n^{(m,r)}\alpha^{c_k n}(r_{k,m,r}) + R_n^{(m,r,\mathrm{int})}\Big),
+\end{equation}
+where $\|U_n^{(m,r)}\|_\infty,\|V_n^{(m,r)}\|_\infty\le 4^{k-1}$, $\|R_n^{(m,r,\mathrm{int})}\|_\infty\le \frac{k-2}{4k^2}4^{k-1}\varepsilon_m\le 4^{k-1}\varepsilon_m/k$ (and $R_n^{(m,r,\mathrm{int})}=0$ when $k\le 2$; when all $x_j\in\AAcal_{\unif}$, $r_{1,m,r}=r_{k,m,r}=0$ and the total norm error summed over $r=1,\ldots,k$ is at most $\frac{k^2}{4k^2}4^{k-1}\varepsilon_m\le 4^{k-1}\varepsilon_m$), and the outer-edge $L^2$-errors $r_{1,m,r},r_{k,m,r}$ satisfy $\|r_{i,m,r}\|_2^2\le \frac{\varepsilon\varepsilon_m^2}{64 k^3 C_* 2^{4k+m}}$ ($C_*:=\max\{C_{c_1},C_{c_k}\}$).
+
+Construct the \emph{universal projection} $e\in\PP(\MM)$ as follows (entirely independent of all target systems):
+\begin{itemize}[leftmargin=2em]
+ \item For each $m\ge 1$ and $1\le r\le k$, apply Proposition~\ref{prop:self-corr} to $4^{-k}\widetilde{Y}_n^{(m,r)}$ to obtain $p_{m,r}\in\PP(\MM)$ with $\tau(\1_{\MM}-p_{m,r})<\frac{\varepsilon}{4k\cdot 2^m}$ and $N^*_{m,r}\ge 1$ such that for all $N\ge N^*_{m,r}$,
+ \begin{equation}\label{eq:univ-corr}
+  \frac{1}{N}\sum_{|s|<N}\left\|p_{m,r}\left(\frac{1}{N}\sum_{\substack{1\le n\le N\\ 1\le n+s\le N}} (\widetilde{Y}_n^{(m,r)})^*\widetilde{Y}_{n+s}^{(m,r)}\right)p_{m,r}\right\|_{\MM}
+  \le 16^k\left(\frac{2(L_{m,r}+K_{m,r}+1)}{N} + 2 N^{-1/4}\right).
+ \end{equation}
+ \item For each $m\ge 1$ and $1\le r\le k$, apply Lemma~\ref{lem:yeadon-traj} to the trajectories $a_1(n)=c_1 n$ on $r_{1,m,r}r_{1,m,r}^*$ and $a_k(n)=c_k n$ on $r_{k,m,r}^*r_{k,m,r}$ to obtain $e_{m,r,1},e_{m,r,2}\in\PP(\MM)$ with $\tau(\1_{\MM}-e_{m,r,i})\le\frac{\varepsilon}{4k\cdot 2^m}$ such that for all $N\ge 1$,
+ \begin{equation}\label{eq:univ-yeadon}
+ \begin{aligned}
+  \left\|e_{m,r,1}\left(\frac{1}{N}\sum_{n=1}^N \alpha^{c_1 n}(r_{1,m,r}r_{1,m,r}^*)\right)e_{m,r,1}\right\|_{\MM} &\le \frac{\varepsilon_m^2}{k^2 16^k}, \\
+  \left\|e_{m,r,2}\left(\frac{1}{N}\sum_{n=1}^N \alpha^{c_k n}(r_{k,m,r}^*r_{k,m,r})\right)e_{m,r,2}\right\|_{\MM} &\le \frac{\varepsilon_m^2}{k^2 16^k}.
+ \end{aligned}
+ \end{equation}
+ (When $k=1$, apply Lemma~\ref{lem:yeadon-traj} to $r_{1,m,1}^*r_{1,m,1}$ as well so the single error is bounded in right-sided norm.)
+\end{itemize}
+Define $e:=\bigwedge_{m=1}^\infty\bigwedge_{r=1}^k(p_{m,r}\wedge e_{m,r,1}\wedge e_{m,r,2})\in\PP(\MM)$. By Lemma~\ref{lem:kaplansky}, $\tau(\1_{\MM}-e)<\frac{3\varepsilon}{4}<\varepsilon$.
+
+\emph{Proof of (a).} Let $(\NN,\sigma,\beta)$ be any finite von Neumann algebra system, $y\in\NN$ ($\|y\|_\infty\le 1$ by scaling), and $\delta>0$. For each $m\ge 1$ and $1\le r\le k$, put
+\[
+ S_N^{(m,r)} := \left(\frac{1}{N}\sum_{n=1}^N \widetilde{Y}_n^{(m,r)}\otimes\beta^n(y)\right)(e\otimes\1_{\NN}) \in \MM\ot\NN.
+\]
+Compute its $(\tau\otimes\sigma)$-second moment via the partial trace $\id_{\MM}\otimes\sigma$:
+\begin{align}
+ (\tau\otimes\sigma)\big((S_N^{(m,r)})^*S_N^{(m,r)}\big)
+ &= \tau\Big((\id_{\MM}\otimes\sigma)\big((S_N^{(m,r)})^*S_N^{(m,r)}\big)\Big) \nonumber \\
+ &= \tau\left(\frac{1}{N}\sum_{|s|<N}\sigma(y^*\beta^s(y))\,e\left(\frac{1}{N}\sum_{\substack{1\le n\le N\\ 1\le n+s\le N}}(\widetilde{Y}_n^{(m,r)})^*\widetilde{Y}_{n+s}^{(m,r)}\right)e\right) \nonumber \\
+ &\le \|y\|_2^2\cdot\frac{1}{N}\sum_{|s|<N}\left\|e\left(\frac{1}{N}\sum_{\substack{1\le n\le N\\ 1\le n+s\le N}}(\widetilde{Y}_n^{(m,r)})^*\widetilde{Y}_{n+s}^{(m,r)}\right)e\right\|_{\MM}. \label{eq:tensor-l2}
+\end{align}
+Put $\rho_m:=\frac{\varepsilon_m}{4 k 4^k}$ and $N_{m,j}:=\lfloor(1+\rho_m)^j\rfloor$. Since $e\le p_{m,r}$, \eqref{eq:univ-corr} and~\eqref{eq:tensor-l2} yield
+\[
+ \sum_{j:N_{m,j}\ge N^*_{m,r}}(\tau\otimes\sigma)\big(|S_{N_{m,j}}^{(m,r)}|^2\big) \le 16^k\|y\|_2^2\sum_{j:N_{m,j}\ge N^*_{m,r}}\left(\frac{2(L_{m,r}+K_{m,r}+1)}{N_{m,j}} + 2 N_{m,j}^{-1/4}\right) < \infty.
+\]
+By Markov's inequality on $|S_{N_{m,j}}^{(m,r)}|^2$, choose $j_0(m,r)$ large enough that $N_{m,j_0(m,r)}\ge N^*_{m,r}$, $(N_{m,j+1}-N_{m,j})/N_{m,j}\le 2\rho_m$ for all $j\ge j_0(m,r)$, and $\sum_{j=j_0(m,r)}^\infty (\frac{2k}{\varepsilon_m})^2(\tau\otimes\sigma)(|S_{N_{m,j}}^{(m,r)}|^2)<\frac{\delta}{k 2^m}$, and define
+\[
+ F_{m,r} := \bigwedge_{j=j_0(m,r)}^\infty \1_{\big(|S_{N_{m,j}}^{(m,r)}|\le\frac{\varepsilon_m}{2k}\big)} \in \PP(\MM\ot\NN).
+\]
+Set $F:=\bigwedge_{m=1}^\infty\bigwedge_{r=1}^k F_{m,r}$ and $E:=(e\otimes\1_{\NN})\wedge F\in\PP(\MM\ot\NN)$. Then $E\le e\otimes\1_{\NN}$, and by Kaplansky's identity (Lemma~\ref{lem:kaplansky}),
+\begin{align*}
+ (\tau\otimes\sigma)\big((e\otimes\1_{\NN})-E\big)
+ &= (\tau\otimes\sigma)\big((e\otimes\1_{\NN})\vee F\big) - (\tau\otimes\sigma)(F) \\
+ &\le (\tau\otimes\sigma)(\1-F)
+ < \sum_{m=1}^\infty\sum_{r=1}^k\frac{\delta}{k 2^m} = \delta.
+\end{align*}
+For every $m\ge 1$ and $N\ge\max_r N_{m,j_0(m,r)}$, interpolating $N\in[N_{m,j},N_{m,j+1})$ gives
+\[
+ \|S_N^{(m,r)}E\|_{\MM\ot\NN} \le \frac{\varepsilon_m}{2k} + 2\rho_m\cdot 4^k\|y\|_\infty \le \frac{\varepsilon_m}{k}.
+\]
+Because $E\le e\otimes\1_{\NN}$, we have $S_N^{(m,r)}E=\big(\frac{1}{N}\sum_{n=1}^N \widetilde{Y}_n^{(m,r)}\otimes\beta^n(y)\big)E$. Meanwhile, for the outer-edge error terms in~\eqref{eq:ret-decomp}, apply Lemma~\ref{lem:op-cs} in $\MM\ot\NN$ with projection $e\otimes\1_{\NN}$ (setting $a_n=\alpha^{c_1 n}(r_{1,m,r})\otimes\1_{\NN}$, $b_n=U_n^{(m,r)}\otimes\beta^n(y)$ for the left error, and $a_n=V_n^{(m,r)}\otimes\beta^n(y)$, $b_n=\alpha^{c_k n}(r_{k,m,r})\otimes\1_{\NN}$ for the right error) together with~\eqref{eq:univ-yeadon}:
+\begin{align*}
+ &\left\|(e\otimes\1_{\NN})\left(\frac{1}{N}\sum_{n=1}^N \alpha^{c_1 n}(r_{1,m,r})U_n^{(m,r)}\otimes\beta^n(y)\right)(e\otimes\1_{\NN})\right\|_{\MM\ot\NN} \\
+ &\qquad \le 4^{k-1}\|y\|_\infty\left\|e\left(\frac{1}{N}\sum_{n=1}^N \alpha^{c_1 n}(r_{1,m,r}r_{1,m,r}^*)\right)e\right\|_{\MM}^{1/2} \le \frac{\varepsilon_m}{k},
+\end{align*}
+and identically for the right error. Compressing further by $E\le e\otimes\1_{\NN}$ yields
+\[
+ \limsup_{N\to\infty}\left\|E\left(\frac{1}{N}\sum_{n=1}^N g_n\otimes\beta^n(y)\right)E\right\|_{\MM\ot\NN} \le (3+4^{k-1})\varepsilon_m
+ \qquad(\forall\,m\ge 1).
+\]
+Letting $m\to\infty$ proves the bilateral statement of (a). When $k=1$ (using~\eqref{eq:op-cs-onesided} with operator weights $a_n=\1_{\MM}\otimes\beta^n(y)$ and $b_n=\alpha^{c_1 n}(r_{1,m,1})\otimes\1_{\NN}$ on the single error) or when all $x_j\in\AAcal_{\unif}$ (where $r_{1,m,r}=r_{k,m,r}=0$), the left factor $E$ is unnecessary, giving the one-sided a.u.\ upgrade.
+
+\emph{Proof of (b).} Fix a unit vector $\xi\in e L^2(\MM,\tau)$, any $(\NN,\sigma,\beta)$, $y\in\NN$ ($\|y\|_\infty\le 1$), and $\delta>0$. For each $m\ge 1$, $1\le r\le k$, and $N\ge 1$, define the positive operator in $\NN_+$:
+\[
+ B_N^{(m,r)}(\xi) := \frac{1}{N^2}\sum_{s,t=1}^N \langle\widetilde{Y}_t^{(m,r)}\xi,\,\widetilde{Y}_s^{(m,r)}\xi\rangle\,\beta^s(y)^*\beta^t(y) \in \NN_+.
+\]
+Positivity is immediate: for every $\psi\in L^2(\NN,\sigma)$,
+\[
+ \big\langle B_N^{(m,r)}(\xi)\psi,\psi\big\rangle_{L^2(\NN)} = \left\|\frac{1}{N}\sum_{n=1}^N \big(\widetilde{Y}_n^{(m,r)}\xi\big)\otimes\big(\beta^n(y)\psi\big)\right\|_{L^2(\MM)\otimes L^2(\NN)}^2 \ge 0.
+\]
+Moreover, for \emph{every} unit vector $\eta\in L^2(\MM,\tau)$, setting $\widetilde{C}_N^{(m,r)}(\xi,\eta):=\frac{1}{N}\sum_{n=1}^N \langle\widetilde{Y}_n^{(m,r)}\xi,\eta\rangle\beta^n(y)\in\NN$, the contraction $(\langle\cdot,\eta\rangle\otimes\id_{L^2(\NN)})$ yields
+\begin{equation}\label{eq:b-dominates-c}
+ \big\|\widetilde{C}_N^{(m,r)}(\xi,\eta)\psi\big\|_{L^2(\NN)}^2 \le \big\langle B_N^{(m,r)}(\xi)\psi,\psi\big\rangle_{L^2(\NN)}
+ \quad\Longrightarrow\quad
+ \big\|\widetilde{C}_N^{(m,r)}(\xi,\eta)\,q\big\|_{\NN} \le \big\|q\,B_N^{(m,r)}(\xi)\,q\big\|_{\NN}^{1/2}
+\end{equation}
+for every projection $q\in\PP(\NN)$. Computing the $\sigma$-trace of $B_N^{(m,r)}(\xi)$ (using $e\xi=\xi$) gives
+\begin{align*}
+ \sigma\big(B_N^{(m,r)}(\xi)\big)
+ &= \frac{1}{N}\sum_{|s|<N}\sigma(y^*\beta^s(y))\,\left\langle e\left(\frac{1}{N}\sum_{\substack{1\le n\le N\\ 1\le n+s\le N}}(\widetilde{Y}_n^{(m,r)})^*\widetilde{Y}_{n+s}^{(m,r)}\right)e\xi,\xi\right\rangle \\
+ &\le \|y\|_2^2\cdot\frac{1}{N}\sum_{|s|<N}\left\|p_{m,r}\left(\frac{1}{N}\sum_{\substack{1\le n\le N\\ 1\le n+s\le N}}(\widetilde{Y}_n^{(m,r)})^*\widetilde{Y}_{n+s}^{(m,r)}\right)p_{m,r}\right\|_{\MM}.
+\end{align*}
+Along $N_{m,j}=\lfloor(1+\rho_m)^j\rfloor$ as in (a), $\sum_{j:N_{m,j}\ge N^*_{m,r}}\sigma(B_{N_{m,j}}^{(m,r)}(\xi))<\infty$. By Markov's inequality on $B_{N_{m,j}}^{(m,r)}(\xi)\in\NN_+$, choose $j_1(m,r)$ large enough that $N_{m,j_1(m,r)}\ge N^*_{m,r}$, $(N_{m,j+1}-N_{m,j})/N_{m,j}\le 2\rho_m$ for all $j\ge j_1(m,r)$, and $\sum_{j=j_1(m,r)}^\infty(\frac{2k}{\varepsilon_m})^2\sigma(B_{N_{m,j}}^{(m,r)}(\xi))<\frac{\delta}{k 2^m}$, and set
+\[
+ q := \bigwedge_{m=1}^\infty\bigwedge_{r=1}^k\bigwedge_{j=j_1(m,r)}^\infty \1_{\big(B_{N_{m,j}}^{(m,r)}(\xi)\le\frac{\varepsilon_m^2}{4k^2}\big)} \in \PP(\NN).
+\]
+Then $\sigma(\1_{\NN}-q)<\delta$ by Lemma~\ref{lem:kaplansky}. By~\eqref{eq:b-dominates-c} and lacunary interpolation ($N\in[N_{m,j},N_{m,j+1})$), for all $m\ge 1$ and $N\ge\max_r N_{m,j_1(m,r)}$,
+\[
+ \sup_{\|\eta\|_2=1}\big\|\widetilde{C}_N^{(m,r)}(\xi,\eta)\,q\big\|_{\NN} \le \frac{\varepsilon_m}{k}.
+\]
+For the left and right error terms in~\eqref{eq:ret-decomp}, take any unit vector $\eta\in e L^2(\MM,\tau)$ (so $e\xi=\xi$ and $e\eta=\eta$). For any unit vector $\psi\in L^2(\NN,\sigma)$,
+\begin{align*}
+ &\left\|\frac{1}{N}\sum_{n=1}^N \langle\alpha^{c_1 n}(r_{1,m,r})U_n^{(m,r)}\xi,\eta\rangle\,\beta^n(y)q\psi\right\|_2 \\
+ &\qquad \le \|y\|_\infty\cdot\frac{1}{N}\sum_{n=1}^N \|U_n^{(m,r)}\xi\|_2\,\|\alpha^{c_1 n}(r_{1,m,r}^*)e\eta\|_2 \\
+ &\qquad \le 4^{k-1}\|y\|_\infty\left(\frac{1}{N}\sum_{n=1}^N\|\alpha^{c_1 n}(r_{1,m,r}^*)e\eta\|_2^2\right)^{1/2} \\
+ &\qquad = 4^{k-1}\|y\|_\infty\left\langle e\left(\frac{1}{N}\sum_{n=1}^N \alpha^{c_1 n}(r_{1,m,r}r_{1,m,r}^*)\right)e\eta,\eta\right\rangle^{1/2} \le \frac{\varepsilon_m}{k},
+\end{align*}
+and identically for the right error term (putting $\alpha^{c_k n}(r_{k,m,r})e\xi$ in the first slot of the inner product). Combining all terms gives $\limsup_{N\to\infty}\sup_{\eta\in e L^2(\MM,\tau),\|\eta\|=1}\|(\frac{1}{N}\sum_{n=1}^N\langle g_n\xi,\eta\rangle\beta^n(y))q\|_{\NN}\le(3+4^{k-1})\varepsilon_m$ for every $m\ge 1$. Letting $m\to\infty$ proves (b).
+
+\emph{Proof of (c).} Fix a unit vector $\xi\in e L^2(\MM,\tau)$, an invertible probability measure-preserving system $(Y,\mathcal{C},\nu,S)$, a complex Hilbert space $\HH$, a strongly measurable unitary cocycle $\gamma:\Z\times Y\to\Un(\HH)$, and $h\in L^1(Y,\mathcal{C},\nu;\HH)$.
+
+First assume $h\in L^\infty(Y,\mathcal{C},\nu;\HH)$ with $\|h\|_{L^\infty(Y;\HH)}\le 1$ (so $h\in L^2(Y,\nu;\HH)$ since $\nu(Y)=1$). Define the unitary operator $U$ on $L^2(Y,\nu;\HH)$ by $(UF)(y):=\gamma(1,y)^{-1}F(Sy)$ (unitary since $S$ is invertible and measure-preserving and $\gamma(1,y)\in\Un(\HH)$). By induction on the cocycle identity $\gamma(a+b,y)=\gamma(a,S^b y)\gamma(b,y)$, we have $(U^n F)(y)=\gamma(n,y)^{-1}F(S^n y)$ for all $n\in\Z$. For each $m\ge 1$, $1\le r\le k$, and $N\ge 1$, consider the non-negative measurable function
+\[
+ \Phi_N^{(m,r)}(y) := \left\|\frac{1}{N}\sum_{n=1}^N (\widetilde{Y}_n^{(m,r)}\xi)\otimes\gamma(n,y)^{-1}h(S^n y)\right\|_{L^2(\MM,\tau)\otimes\HH}^2.
+\]
+For every unit vector $\eta\in L^2(\MM,\tau)$, contracting the first tensor factor against $\eta$ gives
+\[
+ \left\|\frac{1}{N}\sum_{n=1}^N \langle\widetilde{Y}_n^{(m,r)}\xi,\eta\rangle\,\gamma(n,y)^{-1}h(S^n y)\right\|_{\HH}^2 \le \Phi_N^{(m,r)}(y).
+\]
+Integrating over $Y$ and using $\langle U^t h,U^s h\rangle_{L^2(Y;\HH)}=\langle U^{t-s}h,h\rangle_{L^2(Y;\HH)}$ yields
+\begin{align*}
+ \int_Y \Phi_N^{(m,r)}(y)\,d\nu(y)
+ &= \frac{1}{N}\sum_{|s|<N}\langle U^s h,h\rangle_{L^2(Y;\HH)}\,\left\langle e\left(\frac{1}{N}\sum_{\substack{1\le n\le N\\ 1\le n+s\le N}}(\widetilde{Y}_n^{(m,r)})^*\widetilde{Y}_{n+s}^{(m,r)}\right)e\xi,\xi\right\rangle \\
+ &\le \|h\|_{L^2(Y;\HH)}^2\cdot 16^k\left(\frac{2(L_{m,r}+K_{m,r}+1)}{N}+2N^{-1/4}\right)
+\end{align*}
+for all $N\ge N^*_{m,r}$. Summing over the lacunary subsequence $N_{m,j}=\lfloor(1+\rho_m)^j\rfloor$, the Borel--Cantelli lemma yields a conull set $Y_0\subseteq\bigcap_{n\ge 1}S^{-n}(\{\|h\|_{\HH}\le 1\})$ such that $\Phi_{N_{m,j}}^{(m,r)}(y)\to 0$ as $j\to\infty$ for all $y\in Y_0$, all $m\ge 1$, and all $1\le r\le k$. Lacunary interpolation ($N\in[N_{m,j},N_{m,j+1})$) plus the exact same outer-edge estimate from (b) (using $\|\gamma(n,y)^{-1}h(S^n y)\|_{\HH}\le 1$ for all $y\in Y_0$ and $n\ge 1$) gives
+\[
+ \limsup_{N\to\infty}\sup_{\substack{\eta\in e L^2(\MM,\tau)\\ \|\eta\|=1}}\left\|\frac{1}{N}\sum_{n=1}^N\langle g_n\xi,\eta\rangle\,\gamma(n,y)^{-1}h(S^n y)\right\|_{\HH} \le (3+4^{k-1})\varepsilon_m
+\]
+for all $y\in Y_0$ and $m\ge 1$, proving (c) for $h\in L^\infty(Y;\HH)$.
+
+For general $h\in L^1(Y,\mathcal{C},\nu;\HH)$, set $h_R:=h\1_{\{\|h\|_{\HH}\le R\}}\in L^\infty(Y;\HH)$ ($R\in\N$), so $\|h-h_R\|_{L^1(Y;\HH)}\to 0$. For every $\eta$ with $\|\eta\|_2=1$,
+\[
+ \left\|\frac{1}{N}\sum_{n=1}^N \langle g_n\xi,\eta\rangle\,\gamma(n,y)^{-1}(h-h_R)(S^n y)\right\|_{\HH}
+ \le 2\cdot\frac{1}{N}\sum_{n=1}^N \|(h-h_R)(S^n y)\|_{\HH}.
+\]
+Applying the commutative specialization of Proposition~\ref{prop:yeadon} ($\MM=L^\infty(Y,\nu)$, $\tau=\int d\nu$, $\alpha(f)=f\circ S$) to the shifted non-negative integrable function $f_R\circ S$ where $f_R(y):=\|(h-h_R)(y)\|_{\HH}$ (approximated from below by $(f_R\circ S)\wedge M\in L^\infty(Y,\nu)_+$ and passing $M\to\infty$ by monotone convergence, noting $\int(f_R\circ S)\,d\nu=\|h-h_R\|_{L^1(Y;\HH)}$ and $\frac{1}{N}\sum_{n=1}^N f_R(S^n y)=A_N^{(\alpha)}(f_R\circ S)(y)$) yields
+\[
+ \nu\left(\left\{y\in Y : \sup_{N\ge 1}\frac{1}{N}\sum_{n=1}^N f_R(S^n y) > \lambda\right\}\right) \le \frac{4\|h-h_R\|_{L^1(Y;\HH)}}{\lambda}
+ \qquad(\forall\,\lambda>0).
+\]
+Choosing a subsequence $R_\ell\to\infty$ with $\sum_{\ell=1}^\infty 2^\ell\|h-h_{R_\ell}\|_{L^1(Y;\HH)}<\infty$ and intersecting the conull sets for each $h_{R_\ell}$ with the Borel--Cantelli conull set where $\sup_N \frac{1}{N}\sum_{n=1}^N f_{R_\ell}(S^n y)\le 2^{-\ell}$ eventually proves (c) for all $h\in L^1(Y,\mathcal{C},\nu;\HH)$.
+\end{proof}
+
+\section{Commuting \texorpdfstring{$\Z^k$}{Z^k}-Actions, Indicable Groups, \texorpdfstring{$\UT_n(\Z)$}{UT\_n(Z)}, and Noncommutative \texorpdfstring{$K$}{K}-Models}\label{sec:groups}
+
+\subsection{Proof of Theorem~\ref{thm:groups}}\label{sec:proof-groups}
+
+\begin{proof}[Proof of Theorem~\ref{thm:groups}]
+(a) Let $\alpha_1,\ldots,\alpha_k\in\Aut(\MM,\tau)$ commute and let $\MM_0\subseteq\MM$ be a $\pi_{\bu}$-directed $K$-filtration for the surjective homomorphism $\pi_{\bu}(\mathbf{v})=\sum_{j=1}^k u_j v_j$ with distinct nonzero integers $u_1,\ldots,u_k\in\Z\setminus\{0\}$, $\gcd(u_1,\ldots,u_k)=1$, and tail $\TT=\bigcap_{r\in\Z}\MM_r$. Then for every $j\in\{1,\ldots,k\}$ and $n,s\in\Z$, $\alpha_j^n(\MM_s)=\MM_{s+u_j n}$ and $\alpha_j^n(\TT)=\TT$, so $\alpha_j^n(\E_s[x])=\E_{s+u_j n}[\alpha_j^n(x)]$. In the product $\prod_{j=1}^k\alpha_j^n(x_j)$, the $j$-th factor sits at filtration level $u_j n$---identically to the single-automorphism case $\prod_{j=1}^k\alpha^{u_j n}(x_j)$---while the outer-edge Yeadon bounds for the $1$-indexed averages $\frac{1}{N}\sum_{n=1}^N\alpha_1^n(r_{1,m}r_{1,m}^*)=A_N^{(\alpha_1)}(\alpha_1(r_{1,m}r_{1,m}^*))$ and $\frac{1}{N}\sum_{n=1}^N\alpha_k^n(r_{k,m}^*r_{k,m})=A_N^{(\alpha_k)}(\alpha_k(r_{k,m}^*r_{k,m}))$ are applied separately to $\alpha_1$ (on $\alpha_1(r_{1,m}r_{1,m}^*)$) and $\alpha_k$ (on $\alpha_k(r_{k,m}^*r_{k,m})$) via Proposition~\ref{prop:yeadon}. Every step of the proofs of Theorem~\ref{thm:nc-uww}, Proposition~\ref{prop:self-corr}, and Theorem~\ref{thm:quantum-return} therefore carries over verbatim with $\alpha^{c_j n}$ replaced by $\alpha_j^n$ and $c_j$ replaced by $u_j$.
+
+(b) Assume $\|x_j\|_\infty\le 1$ and $\|w\|_\infty\le 1$, and put $\Delta(g):=\prod_{j=1}^k\alpha_j^g(x_j)-\prod_{j=1}^k\alpha_j^g(\E_{\TT}[x_j])$. Note that $\sum_{N=1}^\infty |F_N|^{-2}<\infty$ implies $|F_N|\to\infty$, which together with $\omega_\pi(F_N)\log|F_N|\to 0$ forces $\omega_\pi(F_N)\to 0$. Fix $\varepsilon>0$ and $\eta_m:=2^{-m}$ ($m\ge 1$), and order $\sigma\in S_k$ so that $u_{\sigma(1)}<\cdots<u_{\sigma(k)}$. Write $\Delta(g)=\sum_{r=1}^k \Delta_+^{(r)}(g)$ for the \emph{descending} telescope in $\sigma$ (as in~\eqref{eq:desc-telescope}) and $\Delta(g)=\sum_{r=1}^k \Delta_-^{(r)}(g)$ for the \emph{ascending} telescope in $\sigma$ (corresponding to the reversed ordering $u_{\sigma(1)}\pi(g)>\cdots>u_{\sigma(k)}\pi(g)$ when $\pi(g)<0$). Since $x_1,\ldots,x_k\in\AAcal_{\unif}$, we may choose a single pair of integers $L_m,K_m\ge 1$ uniformly across all $2k$ summands $\Delta_\pm^{(r)}$ ($1\le r\le k$) so that for each summand $\Delta_+^{(r)}(g)=\prod_{j=1}^k\alpha_j^g(z_j)$ (with $j_*:=\sigma(r)$, $z_{j_*}=x_{j_*}-\E_{\TT}[x_{j_*}]$, and $z_j\in\TT$ for $\sigma^{-1}(j)>r$), there exist $\tilde{z}_j\in\MM_{L_m}$ satisfying $\|\tilde{z}_j\|_\infty\le 4$, $\|z_j-\tilde{z}_j\|_\infty\le\eta_m/(4k^2 4^k)$, $\tilde{z}_j=z_j\in\TT$ for $\sigma^{-1}(j)>r$, and $\E_{-K_m}[\tilde{z}_{j_*}]=0$ (and symmetrically for each $\Delta_-^{(r)}$). Set $R_m:=L_m+K_m+1$ and partition $F_N=F_N^+\sqcup F_N^-\sqcup F_N^{\mathrm{mid}}$ with $F_N^+:=\{g\in F_N:\pi(g)\ge R_m\}$, $F_N^-:=\{g\in F_N:\pi(g)\le -R_m\}$, and $F_N^{\mathrm{mid}}:=\{g\in F_N:|\pi(g)|<R_m\}$. The middle set $F_N^{\mathrm{mid}}$ has cardinality at most $2R_m\omega_\pi(F_N)|F_N|$, so its contribution to $\frac{1}{|F_N|}\sum_{g\in F_N}w(g)\Delta(g)$ has operator norm at most $4 R_m\omega_\pi(F_N)\to 0$ as $N\to\infty$.
+
+Fix $r\in\{1,\ldots,k\}$ with $j_*:=\sigma(r)$ and put $\widetilde{Y}(g):=\prod_{j=1}^k\alpha_j^g(\tilde{z}_j)$ for the descending summand $\Delta_+^{(r)}(g)$, so $\|\widetilde{Y}(g)\|_\infty\le 4^k$ and $\|\Delta_+^{(r)}(g)-\widetilde{Y}(g)\|_\infty\le\eta_m/(4k)$.
+
+On $F_N^+$ ($\pi(g)\ge R_m$), for every $j$ with $\sigma^{-1}(j)<r$ we have $u_j\le u_{j_*}-1$, so $u_j\pi(g)+L_m\le u_{j_*}\pi(g)-\pi(g)+L_m\le u_{j_*}\pi(g)-K_m$. Thus for every $g\in F_N^+$ with $\pi(g)=s\ge R_m$, we have $\widetilde{Y}(g)\in\MM_{u_{j_*}s+L_m}$ and $\E_{u_{j_*}s-K_m}[\widetilde{Y}(g)]=0$. Partitioning $s\in\pi(F_N^+)$ into $D_m:=L_m+K_m+1$ residue classes $s\equiv b\pmod{D_m}$ ordered so that $u_{j_*}s$ is strictly increasing, the slab sums
+\[
+ W_{s,b} := \sum_{\substack{g\in F_N^+\\ \pi(g)=s}} w(g)\,\widetilde{Y}(g)
+\]
+form a noncommutative martingale difference sequence with $\|W_{s,b}\|_\infty\le 4^k|F_N\cap\pi^{-1}(s)|$ and variance proxy
+\[
+ \sum_{s\equiv b} \big(4^k|F_N\cap\pi^{-1}(s)|\big)^2
+ \le 16^k\omega_\pi(F_N)|F_N|\sum_{s\equiv b}|F_N\cap\pi^{-1}(s)|
+ \le 16^k\omega_\pi(F_N)|F_N|^2.
+\]
+Applying Theorem~\ref{thm:nc-azuma}(b) at threshold $\lambda=\frac{\eta_m |F_N|}{8k D_m}$ (setting $p_{N,b}^+:=\1$ whenever the residue class $F_N^+\cap\pi^{-1}(b+D_m\Z)$ is empty) produces $p_{N,b}^+\in\PP(\MM)$ with
+\[
+ \tau(\1-p_{N,b}^+) \le 4\exp\!\left(-\frac{\eta_m^2}{128 k^2 16^k D_m^2\,\omega_\pi(F_N)}\right).
+\]
+Because $\omega_\pi(F_N)\log|F_N|\to 0$, for all sufficiently large $N$ the exponent is at most $-2\log|F_N|$, giving $\tau(\1-p_{N,b}^+)\le 4|F_N|^{-2}$, which is summable in $N$ by hypothesis $\sum_{N=1}^\infty |F_N|^{-2}<\infty$.
+
+On $F_N^-$ ($\pi(g)\le -R_m$), the identical slab-Azuma estimate applied to each ascending-telescope summand $\Delta_-^{(r)}(g)$ produces projections $p_{N,b}^-\in\PP(\MM)$ with the same summable trace bound. Intersecting the two-sided projection bounds over $m\ge 1$, $r\in\{1,\ldots,k\}$, $b\in\{0,\ldots,D_m-1\}$, and $N\ge N^*(m,r)$ via Lemma~\ref{lem:kaplansky} yields two-sided a.u.\ convergence to $0$.
+
+(c) For $G=\UT_n(\Z)$ ($n\ge 2$), the map $\pi(A):=A_{1,2}$ is a surjective homomorphism $\UT_n(\Z)\to\Z$ because $(AB)_{1,2}=A_{1,2}+B_{1,2}$ for all upper-unitriangular matrices $A,B$. In particular, $\pi(A^m)=m\,\pi(A)$ for every $A\in\UT_n(\Z)$ and every $m\in\Z$. For the weighted F\o lner boxes $F_N=\{I+U:|u_{i,j}|\le N^{j-i}\}$, every slab $S_s:=\{A\in F_N:\pi(A)=s\}$ ($|s|\le N$) has the exact same cardinality $|F_N|/(2N+1)$, so $\omega_\pi(F_N)=(2N+1)^{-1}$ and $|F_N|=\prod_{1\le i<j\le n}(2N^{j-i}+1)\ge 2N+1$. Thus $\sum_{N=1}^\infty |F_N|^{-2}\le\sum_{N=1}^\infty (2N+1)^{-2}<\infty$ and $\omega_\pi(F_N)\log|F_N|=O((\log N)/N)\to 0$.
+
+Now repeat the exact half-box splitting $F_N=F_N^+\sqcup F_N^-\sqcup F_N^{\mathrm{mid}}$ from part (b) with $u_j:=m_j$: for every $A\in F_N$ with $\pi(A)=s$, the factor $\alpha_{A^{m_j}}(\tilde{z}_j)$ lies in $\MM_{m_j s+L_m}$ (and in $\TT$ if $\tilde{z}_j\in\TT$) because $\pi(A^{m_j})=m_j\pi(A)=m_j s$, regardless of the non-commuting higher superdiagonal entries of $A^{m_j}$. Hence on $F_N^+$ ($s\ge R_m$) the descending telescope in $m_{\sigma(1)}<\cdots<m_{\sigma(k)}$ produces a slab martingale along $s\equiv b\pmod{D_m}$, and on $F_N^-$ ($s\le -R_m$) the ascending telescope does the same. Applying Theorem~\ref{thm:nc-azuma}(b) with $\omega_\pi(F_N)=(2N+1)^{-1}$ yields $\tau(\1-p_{N,b}^\pm)\le 4\exp(-c_m N)$, which is summable in $N$, proving two-sided a.u.\ convergence.
+\end{proof}
+
+\subsection{Verification of canonical noncommutative \texorpdfstring{$K$}{K}-models}\label{sec:models}
+
+\begin{proposition}[Canonical noncommutative $K$-systems]\label{prop:models}
+Let $G$ be a countable discrete group with surjective homomorphism $\pi:G\to\Z$ (for instance $G=\Z$, $\Z^d$, or $\UT_n(\Z)$), and let $(\AAcal_0,\tau_0)$ be any finite von Neumann algebra with faithful normal tracial state $\tau_0$. Each of the following is a noncommutative $K$-system ($\TT=\C\1$) with a $\pi$-directed $K$-filtration $\MM_0$ whose uniform-tail operator system $\AAcal_{\unif}$ contains the $\sigma$-weakly dense local $C^*$-algebra $\overline{\AAcal_{\mathrm{loc}}}^{\|\cdot\|_\infty}$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+ \item \emph{Noncommutative tensor Bernoulli shift (quantum spin chain):} $\MM=\overline{\bigotimes}_{g\in G}(\AAcal_0,\tau_0)$ with $\tau=\bigotimes_{g\in G}\tau_0$, shift $\alpha_h$ permuting tensor factors by left translation, and $\MM_0=\overline{\bigotimes}_{\pi(g)\le 0}\AAcal_0$.
+ \item \emph{Free Bernoulli shift (including the free group factor $L(\mathbb{F}_\infty)$):} $\MM=*_{g\in G}(\AAcal_0,\tau_0)$ (in particular $L(\mathbb{F}_\infty)$ when $\AAcal_0=L(\Z)$) with free product trace $\tau=*_{g\in G}\tau_0$, free shift $\alpha_h$, and $\MM_0=*_{\pi(g)\le 0}\AAcal_0$.
+ \item \emph{Fermionic CAR (Clifford) shift:} $\MM=\mathrm{Cl}(\ell^2(G))''$ generated by self-adjoint unitaries $\{c_g:g\in G\}$ obeying the canonical anticommutation relations $c_g c_h + c_h c_g = 2\delta_{g,h}\1$ with canonical trace $\tau(c_{g_1}\cdots c_{g_m})=0$ for all $m\ge 1$ and distinct $g_1,\ldots,g_m\in G$, shift $\alpha_h(c_g)=c_{hg}$, and $\MM_0=\{c_g:\pi(g)\le 0\}''$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In all three models, let $\AAcal_{\mathrm{loc}}\subseteq\bigcup_{L=1}^\infty\MM_L$ denote the unital $*$-algebra generated by finitely supported tensors (in (i)), reduced words in finitely many free factors (in (ii)), or finite linear combinations of products $c_{g_1}\cdots c_{g_m}$ (in (iii)). Clearly $\AAcal_{\mathrm{loc}}''=\MM$, $\alpha_h(\MM_0)=\MM_0$ for $h\in\ker\pi$, and $\alpha_{g_0}(\MM_0)\supseteq\MM_0$ for $g_0\in\pi^{-1}(1)$.
+
+For any $x\in\AAcal_{\mathrm{loc}}$, choose $L\ge 1$ so large that $x$ is supported strictly inside $\{g\in G:-L<\pi(g)\le L\}$. We verify directly that $\E_{-K}[x]=\tau(x)\1$ for every $K\ge L$.
+\begin{itemize}[leftmargin=2em]
+ \item In (i): every $y\in\MM_{-K}=\overline{\bigotimes}_{\pi(g)\le -K}\AAcal_0$ is supported on $\{\pi(g)\le -K\}$, which is disjoint from the support of $x$, so $\tau(xy)=\tau(x)\tau(y)=\tau((\tau(x)\1)y)$. By uniqueness in Proposition~\ref{prop:cond-exp}(a), $\E_{-K}[x]=\tau(x)\1$.
+ \item In (ii): by definition of free independence, the von Neumann subalgebra $\MM_{-K}=*_{\pi(g)\le -K}\AAcal_0$ and the algebra generated by $\{g:-L<\pi(g)\le L\}$ are freely independent under $\tau$; hence $\tau((x-\tau(x)\1)y)=0$ for all $y\in\MM_{-K}$, so $\E_{-K}[x]=\tau(x)\1$.
+ \item In (iii): write $x=\tau(x)\1 + \sum_{F} \lambda_F c_F$ where the finite sum runs over non-empty finite subsets $F\subseteq\{g:-L<\pi(g)\le L\}$ (with a fixed ordering on $F$, $c_F:=\prod_{g\in F}c_g$). For any ordered product $c_E\in\MM_{-K}$ ($E\subseteq\{\pi(g)\le -K\}$), we have $F\cap E=\emptyset$ and $F\ne\emptyset$, so $c_F c_E = \pm c_{F\cup E}$ with $F\cup E\ne\emptyset$ has trace $0$. Hence $\tau((x-\tau(x)\1)y)=0$ for all $y\in\MM_{-K}$, giving $\E_{-K}[x]=\tau(x)\1$.
+\end{itemize}
+Since $\E_{-K}[x]=\tau(x)\1$ for all $K\ge L$, we have $\E_{\TT}[x]=\lim_{K\to\infty}\E_{-K}[x]=\tau(x)\1$ in $L^2(\MM,\tau)$ for all $x\in\AAcal_{\mathrm{loc}}$, and by $L^2$-density of $\AAcal_{\mathrm{loc}}$ in $\MM$, $\E_{\TT}[x]=\tau(x)\1$ for all $x\in\MM$, i.e., $\TT=\C\1$. Furthermore, $\|\E_{-K}[x]-\E_{\TT}[x]\|_\infty=0$ for all $K\ge L$, so $\AAcal_{\mathrm{loc}}\subseteq\AAcal_{\unif}$, proving that $\AAcal_{\unif}$ is $\sigma$-weakly dense in $\MM$.
+\end{proof}
+
+\section{Sharpness and Noncommutative Counterexamples}\label{sec:sharpness}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharpness}]
+(a) Let $\mathcal{R}=\overline{\bigotimes}_{n\in\Z}(M_2(\C),\tfrac{1}{2}\mathrm{Tr})$ with the shift $\alpha$ (a noncommutative $K$-system by Proposition~\ref{prop:models}(i)), and let $x\in\AAcal_{\unif}$ be the site-$0$ Pauli matrix $\sigma_z^{(0)}:=\mathrm{diag}(1,-1)$ placed at coordinate $0$ (with $\1_{M_2}$ at all other coordinates). Then $x=x^*$, $x^2=\1$, and $\tau(x)=0$. For any integer $N\ge 1$, the commuting self-adjoint unitaries $\alpha^1(x),\alpha^2(x),\ldots,\alpha^{2N}(x)$ all lie in the finite tensor factor $\bigotimes_{m=1}^{2N}M_2(\C)$, where the rank-$1$ projection $p_N:=\bigotimes_{m=1}^{2N}\mathrm{diag}(1,0)$ is nonzero and satisfies $\alpha^m(x)p_N=p_N$ for every $1\le m\le 2N$. Hence
+\[
+ \left(\frac{1}{N}\sum_{n=1}^N \alpha^n(x)\right)p_N = p_N
+ \qquad\text{and}\qquad
+ \left(\frac{1}{N}\sum_{n=1}^N \alpha^n(x)\,\alpha^{2n}(x)\right)p_N = p_N,
+\]
+forcing $\left\|\frac{1}{N}\sum_{n=1}^N\alpha^n(x)\right\|_\infty=1$ and $\left\|\frac{1}{N}\sum_{n=1}^N\alpha^n(x)\alpha^{2n}(x)\right\|_\infty=1$ for every $N\ge 1$.
+
+(b) Fix $\theta\in\R\setminus\Q$. Let $\mathcal{M}_\theta:=L^\infty(\T^2_\theta)$ be the tracial von Neumann algebra generated by two unitaries $u,v$ satisfying $uv=e(\theta)vu$ with faithful normal tracial state $\tau(\sum_{a,b\in\Z}c_{a,b}u^a v^b)=c_{0,0}$. Explicitly, on $\ell^2(\Z^2)$ define $(u\xi)(a,b):=\xi(a-1,b)$ and $(v\xi)(a,b):=e(-a\theta)\xi(a,b-1)$; then $((uv)\xi)(a,b)=(v\xi)(a-1,b)=e(-(a-1)\theta)\xi(a-1,b-1)=e(\theta)((vu)\xi)(a,b)$, so $uv=e(\theta)vu$. The vector state $\tau(T):=\langle T\delta_{0,0},\delta_{0,0}\rangle$ is tracial by direct monomial evaluation and faithful because the right-regular unitaries $(u_R\xi)(a,b):=e(-b\theta)\xi(a-1,b)$ and $(v_R\xi)(a,b):=\xi(a,b-1)$ commute with $u$ and $v$ and map $\delta_{0,0}$ cyclically onto $\ell^2(\Z^2)$ (making $\delta_{0,0}$ separating for $\{u,v\}''$). Choose $\gamma,\beta\in\R$ such that $1,\gamma,\beta$ are $\Q$-linearly independent, and define the trace-preserving automorphism $\alpha_\theta\in\Aut(\mathcal{M}_\theta,\tau)$ by $\alpha_\theta(u)=e(\gamma)u$ and $\alpha_\theta(v)=e(\beta)v$, which is spatially implemented on $\ell^2(\Z^2)$ by $\alpha_\theta(T)=WTW^*$ for the diagonal unitary $(W\xi)(a,b):=e(a\gamma+b\beta)\xi(a,b)$ fixing $\delta_{0,0}$. On the orthonormal basis $\{u^a v^b:(a,b)\in\Z^2\}$ of $L^2(\mathcal{M}_\theta,\tau)$, $\alpha_\theta(u^a v^b)=e(a\gamma+b\beta)u^a v^b$, so $\alpha_\theta$ is ergodic (its only invariant elements are $\C\1$).
+
+Take any noncommutative $K$-system $(\MM_K,\tau_K,\alpha_K,\MM_{K,0})$ (or $\MM_K=\C\1$), and form $\MM:=\MM_K\ot\mathcal{M}_\theta$ with $\alpha:=\alpha_K\otimes\alpha_\theta$ and filtration $\MM_0:=\MM_{K,0}\ot\mathcal{M}_\theta$; its tail is $\TT=\1\otimes\mathcal{M}_\theta$. Writing $u,v$ for $\1\otimes u,\1\otimes v\in\TT$, we have $\tau(u)=\tau(u^2)=\tau(u^{-1})=\tau(v)=0$, yet:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+ \item $\alpha^n(u^2)\alpha^{2n}(u^{-1}) = e(2n\gamma)u^2\cdot e(-2n\gamma)u^{-1} = u$ for all $n\ge 1$, so $\frac{1}{N}\sum_{n=1}^N\alpha^n(u^2)\alpha^{2n}(u^{-1})=u\ne 0$;
+ \item for $P(n)=-n\gamma$, $\frac{1}{N}\sum_{n=1}^N e(P(n))\alpha^n(u)=u$ has operator norm $1$ for all $N\ge 1$;
+ \item for $w_1=u$, $w_2=v$ and $P(n)=-n(\gamma+2\beta)$, $\frac{1}{N}\sum_{n=1}^N e(P(n))\alpha^n(u)\alpha^{2n}(v)=uv$, whereas reversing the order gives $\frac{1}{N}\sum_{n=1}^N e(P(n))\alpha^{2n}(v)\alpha^n(u)=vu=e(-\theta)uv\ne uv$.
+\end{enumerate}
+
+(c) In the free group factor $L(\mathbb{F}_\infty)$ with free generators $\{u_n:n\in\Z\}$ and free Bernoulli shift $\alpha(u_n)=u_{n+1}$ (Proposition~\ref{prop:models}(ii)), take $u:=u_0\in\AAcal_{\unif}$. Then $\tau(u)=0$, yet $\alpha^n(u)\alpha^n(u^*)=u_n u_n^*=\1$ for all $n\ge 1$, so $\frac{1}{N}\sum_{n=1}^N\alpha^n(u)\alpha^n(u^*)=\1\ne 0=\tau(u)\tau(u^*)\1$.
+
+(d) On $\mathcal{R}=\overline{\bigotimes}_{m\in\Z}(M_2(\C),\tfrac{1}{2}\mathrm{Tr})$ with $x=\sigma_z^{(0)}\in\AAcal_{\unif}$ ($\tau(x)=0$, $\|x\|_2=1$), the shifts $\{\alpha^m(x):m\in\Z\}$ form an orthonormal set in $L^2(\mathcal{R},\tau)$. For $b(n)=\lfloor\log_2 n\rfloor$ and any integer $M\ge 2$, the value $b(n)=M$ occurs for all $2^M\le n<2^{M+1}$ (a block of length $2^M$), whereas $b(n)<M$ for all $1\le n<2^M$. Putting $N_M:=2^{M+1}-1$, the coefficient of $\alpha^M(x)$ in $A_{N_M}:=\frac{1}{N_M}\sum_{n=1}^{N_M}\alpha^{b(n)}(x)$ is $\frac{2^M}{2^{M+1}-1}>\frac{1}{2}$, whereas the coefficient of $\alpha^M(x)$ in $A_{N_{M-1}}$ is $0$. By orthogonality of $\{\alpha^m(x)\}_{m\ge 0}$ in $L^2(\mathcal{R},\tau)$,
+\[
+ \|A_{N_M} - A_{N_{M-1}}\|_2 \ge \frac{2^M}{2^{M+1}-1} > \frac{1}{2}
+ \qquad(\forall\,M\ge 2),
+\]
+so $(A_N)_{N\ge 1}$ is not Cauchy in $L^2(\mathcal{R},\tau)$ (and hence cannot converge a.u.\ or b.a.u., since any uniformly norm-bounded sequence converging b.a.u.\ satisfies $\|D\|_2\le\|eDe\|_\infty+3\|D\|_\infty\tau(\1-e)^{1/2}$ via $D=eDe+(\1-e)De+eD(\1-e)+(\1-e)D(\1-e)$ and is therefore $L^2$-Cauchy).
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{Araki90}
+H.~Araki,
+\emph{On an inequality of Lieb and Thirring},
+Lett.\ Math.\ Phys.\ \textbf{19} (1990), 167--170.
+
+\bibitem{AET11}
+T.~Austin, T.~Eisner, and T.~Tao,
+\emph{Nonconventional ergodic averages and multiple recurrence for von Neumann dynamical systems},
+Pacific J.\ Math.\ \textbf{250} (2011), 1--60.
+
+\bibitem{BeyersDuvenhageStroh10}
+C.~Beyers, R.~Duvenhage, and A.~Str\"oh,
+\emph{The Szemer\'edi property in ergodic $W^*$-dynamical systems},
+J.\ Operator Theory \textbf{64} (2010), 35--67.
+
+\bibitem{Bourgain89}
+J.~Bourgain,
+\emph{Pointwise ergodic theorems for arithmetic sets},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{69} (1989), 5--45.
+
+\bibitem{BFKO89}
+J.~Bourgain, H.~Furstenberg, Y.~Katznelson, and D.~S.~Ornstein,
+\emph{Appendix on return-time sequences},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{69} (1989), 42--45.
+
+\bibitem{Duvenhage09}
+R.~Duvenhage,
+\emph{Bergelson's theorem for weakly mixing $C^*$-dynamical systems},
+Studia Math.\ \textbf{192} (2009), 235--257.
+
+\bibitem{Emch76}
+G.~G.~Emch,
+\emph{Generalized $K$-flows},
+Comm.\ Math.\ Phys.\ \textbf{49} (1976), 191--215.
+
+\bibitem{Golden65}
+S.~Golden,
+\emph{Lower bounds for the Helmholtz function},
+Phys.\ Rev.\ \textbf{137} (1965), B1127--B1128.
+
+\bibitem{HLW21}
+G.~Hong, B.~Liao, and S.~Wang,
+\emph{Noncommutative maximal ergodic inequalities associated with doubling conditions},
+Duke Math.\ J.\ \textbf{170} (2021), 205--246.
+
+\bibitem{HK09}
+B.~Host and B.~Kra,
+\emph{Uniformity seminorms on $\ell^\infty$ and applications},
+J.\ Anal.\ Math.\ \textbf{108} (2009), 219--276.
+
+\bibitem{JungeXu07}
+M.~Junge and Q.~Xu,
+\emph{Noncommutative maximal ergodic theorems},
+J.\ Amer.\ Math.\ Soc.\ \textbf{20} (2007), 385--439.
+
+\bibitem{Lance76}
+E.~C.~Lance,
+\emph{Ergodic theorems for convex sets and operator algebras},
+Invent.\ Math.\ \textbf{37} (1976), 201--214.
+
+\bibitem{NarnhoferThirring90}
+H.~Narnhofer and W.~Thirring,
+\emph{Quantum $K$-systems},
+Comm.\ Math.\ Phys.\ \textbf{129} (1990), 507--522.
+
+\bibitem{Rudolph94}
+D.~J.~Rudolph,
+\emph{A joinings proof of Bourgain's return time theorem},
+Ergodic Theory Dynam.\ Systems \textbf{14} (1994), 197--203.
+
+\bibitem{Thompson65}
+C.~J.~Thompson,
+\emph{Inequality with applications in statistical mechanics},
+J.\ Math.\ Phys.\ \textbf{6} (1965), 1812--1813.
+
+\bibitem{Tropp12}
+J.~A.~Tropp,
+\emph{User-friendly tail bounds for sums of random matrices},
+Found.\ Comput.\ Math.\ \textbf{12} (2012), 389--434.
+
+\bibitem{Yeadon77}
+F.~J.~Yeadon,
+\emph{Ergodic theorems for semifinite von Neumann algebras. I},
+J.\ London Math.\ Soc.\ (2) \textbf{16} (1977), 326--332.
+
+\end{thebibliography}
+
+\end{document}

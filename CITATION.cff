@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you cite this preprint, please use the metadata below."
+title: "Bilinear Polynomial-Phase Wiener–Wintner and Universal Quantum Return-Times Theorems Hold in Every K-Filtered Finite von Neumann Algebra"
+type: article
+authors:
+  - family-names: "Goel"
+    given-names: "Dave"
+    orcid: "https://orcid.org/0009-0008-7568-1943"
+version: "v1"
+date-released: 2027-01-01
+doi: "10.5281/zenodo.25863457"
+repository-code: "https://github.com/david44hello/paper_tracial_martingale_peeling"
